@@ -149,12 +149,14 @@ input[type=checkbox].bad{outline:2px solid #dc2626}
 .acts2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card .acts2 .btn{margin-top:0}
 .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.kp div{background:#EEF2F7;border-radius:12px;padding:10px 6px;text-align:center;font-size:.72rem;color:var(--m)}.kp b{display:block;font-size:1.5rem;color:var(--t)}
 .ckl{display:flex;align-items:center;gap:8px;font-weight:600}.ckl input{width:20px;height:20px;padding:0;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.badge{padding:5px 9px}.badge i{width:10px;height:10px}
 </style>
 </head>
 <body>
 <header><div class="c hb">
 <a href="#accueil" class="logo"><img src="data:image/jpeg;base64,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" alt="Bali Maxime Bado" width="36" height="36">Max<b>Service</b></a>
-<span class="badge"><i></i>Ouvert 24h/24 - 7j/7</span>
+<span class="badge" title="Site actif 24h/24, 7j/7"><i></i><span class="sr">Ouvert 24h/24 - 7j/7</span></span>
 <nav><a href="#apropos">À propos</a><a href="#services">Services</a><a href="#boutique">Boutique</a><a href="#emploi">Emploi</a><a href="#paiement">Paiement</a><a href="#rdv">RDV</a><a href="#faq">FAQ</a><a href="#suggestions">Suggestions</a><a href="#don">Don</a><a href="#contact">Contact</a></nav>
 <button id="acc" aria-label="Mon compte"><i class="fa-solid fa-user"></i></button>
 <button id="bur" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
@@ -165,7 +167,7 @@ input[type=checkbox].bad{outline:2px solid #dc2626}
 
 <main>
 <section class="view on" id="home"><div class="c">
-<div class="hello"><span class="badge"><i></i>Ouvert 24h/24 - 7j/7</span><h1>Vos démarches et achats, sans file d'attente</h1><p>Confiant, rapide, sécurisé — Votre boutique en ligne, vos cartes virtuelles et vos démarches administratives en un clic.</p></div>
+<div class="hello"><span class="badge" title="Site actif 24h/24, 7j/7"><i></i><span class="sr">Ouvert 24h/24 - 7j/7</span></span><h1>Vos démarches et achats, sans file d'attente</h1><p>Confiant, rapide, sécurisé — Votre boutique en ligne, vos cartes virtuelles et vos démarches administratives en un clic.</p></div>
 <div class="tiles">
 <a class="tile" href="#services"><i class="fa-solid fa-list-check"></i><b>Services</b><span>Démarches et cartes</span></a>
 <a class="tile" href="#boutique"><i class="fa-solid fa-store"></i><b>Boutique</b><span>Acheter ou vendre</span></a>
@@ -264,7 +266,7 @@ input[type=checkbox].bad{outline:2px solid #dc2626}
 
 <footer id="contact"><div class="c">
 <div class="fg">
-<div><h3>Max Service</h3><p>Fondé par Bali Maxime Bado<br><i class="fa-solid fa-location-dot"></i> Burkina Faso</p><p style="margin-top:10px"><span class="badge"><i></i>Ouvert 24h/24 - 7j/7</span></p>
+<div><h3>Max Service</h3><p>Fondé par Bali Maxime Bado<br><i class="fa-solid fa-location-dot"></i> Burkina Faso</p><p style="margin-top:10px"><span class="badge" title="Site actif 24h/24, 7j/7"><i></i><span class="sr">Ouvert 24h/24 - 7j/7</span></span></p>
 <button id="ins" class="btn bg" hidden style="margin-top:12px"><i class="fa-solid fa-download"></i> Installer l'application</button></div>
 <div><h3>Contact</h3>
 <p><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/bado56837328">+226 56 83 73 28</a></p>
@@ -337,6 +339,10 @@ input[type=checkbox].bad{outline:2px solid #dc2626}
 <button class="btn bg" type="submit" style="width:100%;margin-top:18px">Créer mon compte</button></form>
 <p class="hint"><button type="button" class="lnk" id="gst">Continuer sans compte</button></p></div></dialog>
 <dialog id="sp"><div class="mh"><strong id="spt">Mon espace</strong><button data-close aria-label="Fermer">&times;</button></div><div class="mb" id="spc"></div></dialog>
+<dialog id="cat"><div class="mh"><strong>Tous les produits en vente</strong><button data-close aria-label="Fermer">&times;</button></div><div class="mb">
+<input id="cq" type="search" placeholder="Rechercher dans tous les produits…" aria-label="Rechercher dans tous les produits" style="margin-top:14px"><p id="cn" class="hint"></p>
+<div class="grid" id="cg"></div>
+<button class="btn bo" data-svc="Vente en ligne" style="width:100%;margin-top:14px">Je ne trouve pas : faire une demande</button></div></dialog>
 <dialog id="pd"><div class="mh"><strong id="pdt">Produit</strong><button data-close aria-label="Fermer">&times;</button></div><div class="mb" id="pdc"></div></dialog>
 <dialog id="co"><div class="mh"><strong>Commande</strong><button data-close aria-label="Fermer">&times;</button></div><div class="mb" id="coc"></div></dialog>
 <dialog id="am"><div class="mh"><strong>Espace admin – Catalogue</strong><button data-close aria-label="Fermer">&times;</button></div>
@@ -367,7 +373,7 @@ let MP=[];
 let BSHOP=null;
 const IMGS=x=>[x.img,x.img2,x.img3].filter(Boolean);
 const pCard=x=>`<article class="card prod">${IMGS(x).length?`<div class="strip">${IMGS(x).map(s=>`<img class="pi" src="${esc(s)}" alt="${esc(x.name)}" loading="lazy">`).join("")}</div>`:`<div class="pi ph"><i class="fa-solid fa-image"></i></div>`}<h3>${esc(x.name)}</h3><p class="meta">${esc(x.storeName)}</p>${x.description?`<p>${esc(x.description)}</p>`:""}<div class="pr">${fm(x.price)}</div><p class="meta"><i class="fa-brands fa-whatsapp"></i> ${esc(x.wa||"")}</p><div class="acts2"><button class="btn bo" data-view="${esc(x.id)}">Voir</button><button class="btn bg" data-buy="${esc(x.id)}">Commander</button></div></article>`;
-function draw(){$("#pg").innerHTML=MP.map(pCard).join("")+`<article class="card"><i class="ic fa-solid fa-magnifying-glass"></i><h3>Un autre produit ?</h3><p>Dites-nous ce que vous cherchez, nous le trouvons.</p><button class="btn bo" data-svc="Vente en ligne">Demander un produit</button></article>`}
+function draw(){$("#pg").innerHTML=MP.map(pCard).join("")+`<article class="card"><i class="ic fa-solid fa-magnifying-glass"></i><h3>Un autre produit ?</h3><p>Parcourez tous les produits en vente, ou dites-nous ce que vous cherchez.</p><button class="btn bo" data-cat>Demander un produit</button></article>`}
 draw();
 const toast=m=>{const t=$("#toast"),d=document.querySelector("dialog[open]");(d||document.body).append(t);t.textContent=m;t.classList.add("on");clearTimeout(toast.i);toast.i=setTimeout(()=>t.classList.remove("on"),2500)};
 $("#yr").textContent=new Date().getFullYear();
@@ -622,6 +628,11 @@ const errm=x=>/permission|PERMISSION|403/.test((x&&x.message)||"")?"Autorisation
 $("#u4").onchange=()=>{$("#u6d").textContent="+"+dialOf($("#u4").value)};
 $("#f4").onchange=()=>{if($("#f4").value==="Burkina Faso")geo();else{$("#f10").value="__o";oth(10);cas(10)}};
 Object.assign(EN,{"Démarches et cartes":"Procedures and cards","Pays (indicatif)":"Country (dial code)"});
+
+function cdraw(){const q=nz($("#cq").value).trim(),a=MP.filter(x=>!q||nz([x.name,x.description||"",x.storeName||""].join(" ")).includes(q));$("#cg").innerHTML=a.map(pCard).join("");$("#cn").textContent=a.length?a.length+(LANG==="en"?" products":" produits"):(MP.length?"Aucun produit ne correspond.":"Aucun produit pour le moment.")}
+async function openCat(){$("#cq").value="";$("#cn").textContent="Chargement…";$("#cg").innerHTML="";$("#cat").showModal();if(!MP.length){try{await mload()}catch(e){}}cdraw()}
+$("#cq").oninput=cdraw;document.addEventListener("click",e=>{if(e.target.closest("[data-cat]"))openCat()});
+Object.assign(EN,{"Parcourez tous les produits en vente, ou dites-nous ce que vous cherchez.":"Browse all products for sale, or tell us what you are looking for.","Tous les produits en vente":"All products for sale","Je ne trouve pas : faire une demande":"I can't find it: make a request","Rechercher dans tous les produits…":"Search all products…","Rechercher dans tous les produits":"Search all products"});
 </script>
 </body>
 </html>
