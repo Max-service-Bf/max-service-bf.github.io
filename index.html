@@ -501,7 +501,7 @@ $("#pdc").innerHTML=`${IMGS(p).length?`<div class="strip" style="margin-top:12px
 if(!$("#pd").open)$("#pd").showModal();
 let seen=null;try{seen=sessionStorage.getItem("ms_v"+p.storeId)}catch(e){}if(!seen&&!(ME&&ME.uid===p.storeId)){try{sessionStorage.setItem("ms_v"+p.storeId,"1")}catch(e){}bump(p.storeId)}}
 async function openAssistant(uid){let a=null;try{a=await getDoc("assistants/"+uid)}catch(e){}if(!a||a.active!=="1"){toast("Assistant indisponible");return}
-const pr=MP.filter(x=>x.storeId===uid);BSHOP={name:a.name,owner:a.owner||(pr[0]?pr[0].storeName:""),wa:a.wa||"",info:(a.info||"").slice(0,1200),products:pr.slice(0,15).map(x=>({n:x.name,p:x.price}))};BH=[];$("#botm").innerHTML="";$("#botq").innerHTML="";
+let pr=MP.filter(x=>x.storeId===uid);if(!pr.length){try{pr=await qry("products",[["storeId",uid]],15)}catch(e){}}BSHOP={name:a.name,owner:a.owner||(pr[0]?pr[0].storeName:""),wa:a.wa||"",info:(a.info||"").slice(0,1200),products:pr.slice(0,15).map(x=>({n:x.name,p:x.price}))};BH=[];$("#botm").innerHTML="";$("#botq").innerHTML="";
 ["pd","sp"].forEach(i=>{if($("#"+i).open)$("#"+i).close()});$("#botp").hidden=false;$("#botb").hidden=true;bsay(a.welcome||("Bonjour ! Je suis "+a.name+(BSHOP.owner?", l'assistant de "+BSHOP.owner:"")+". Comment puis-je vous aider ?"),"a");$("#boti").focus()}
 const shopBot=id=>{const p=MP.find(x=>x.id===id);if(p)openAssistant(p.storeId)};
 document.addEventListener("click",e=>{const v=e.target.closest("[data-view]");if(v){pView(v.dataset.view);return}const s=e.target.closest("[data-shopbot]");if(s)shopBot(s.dataset.shopbot)});
