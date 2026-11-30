@@ -2,6 +2,9 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://maxassistant.badobalimaxime.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>try{if(window.top!==window.self)document.documentElement.style.display="none"}catch(e){document.documentElement.style.display="none"}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Max Service – Boutique en ligne, cartes virtuelles et démarches administratives au Burkina Faso</title>
 <meta name="description" content="Max Service (Bali Maxime Bado) : boutique en ligne, cartes virtuelles internationales et démarches administratives sans file d'attente au Burkina Faso. Ouvert 24h/24, 7j/7.">
@@ -328,14 +331,14 @@ input[type=checkbox].bad{outline:2px solid #dc2626}
 <dialog id="au"><div class="mh"><strong>Bienvenue sur MaxServiceBF</strong><button data-close aria-label="Fermer">&times;</button></div>
 <div class="mb"><div class="tabs" id="at"><button class="on" data-at="in">Connexion</button><button data-at="up">Inscription</button></div>
 <form id="fi" novalidate><label for="i1">Adresse e-mail</label><input id="i1" type="email" data-any required autocomplete="email"><span class="err">Entrez une adresse e-mail valide</span>
-<label for="i2">Mot de passe</label><input id="i2" type="password" required autocomplete="current-password"><span class="err">Minimum 6 caractères</span>
+<label for="i2">Mot de passe</label><input id="i2" type="password" required autocomplete="current-password"><span class="err">Minimum 8 caractères</span>
 <button class="btn bg" type="submit" style="width:100%;margin-top:18px">Se connecter</button><p class="hint"><button type="button" class="lnk" id="fpw">Mot de passe oublié ?</button></p></form>
-<form id="fu" novalidate hidden><div class="row"><div><label for="u1">Prénom</label><input id="u1" required autocomplete="given-name"><span class="err">Champ requis</span></div><div><label for="u2">Nom</label><input id="u2" required autocomplete="family-name"><span class="err">Champ requis</span></div></div>
+<form id="fu" novalidate hidden><div class="row"><div><label for="u1">Prénom</label><input id="u1" required autocomplete="given-name" maxlength="60"><span class="err">Champ requis</span></div><div><label for="u2">Nom</label><input id="u2" required autocomplete="family-name" maxlength="60"><span class="err">Champ requis</span></div></div>
 <div class="row"><div><label for="u3">Date de naissance</label><input id="u3" type="date" required><span class="err">Date requise</span></div><div><label for="u4">Pays (indicatif)</label><select id="u4" required></select><span class="err">Champ requis</span></div></div>
-<label for="u5">Ville</label><input id="u5" required><span class="err">Champ requis</span>
-<label for="u6">Numéro WhatsApp (<span id="u6d">+226</span>)</label><input id="u6" type="tel" inputmode="tel" required><span class="err">Numéro invalide (8 chiffres minimum)</span>
-<label for="u8">Adresse e-mail</label><input id="u8" type="email" data-any required autocomplete="email"><span class="err">Entrez une adresse e-mail valide</span>
-<label for="u9">Mot de passe</label><input id="u9" type="password" required autocomplete="new-password"><span class="err">Minimum 6 caractères</span>
+<label for="u5">Ville</label><input id="u5" required maxlength="80"><span class="err">Champ requis</span>
+<label for="u6">Numéro WhatsApp (<span id="u6d">+226</span>)</label><input id="u6" type="tel" inputmode="tel" required maxlength="20"><span class="err">Numéro invalide (8 chiffres minimum)</span>
+<label for="u8">Adresse e-mail</label><input id="u8" type="email" data-any required autocomplete="email" maxlength="120"><span class="err">Entrez une adresse e-mail valide</span>
+<label for="u9">Mot de passe</label><input id="u9" type="password" required autocomplete="new-password"><span class="err">Minimum 8 caractères</span>
 <button class="btn bg" type="submit" style="width:100%;margin-top:18px">Créer mon compte</button></form>
 <p class="hint"><button type="button" class="lnk" id="gst">Continuer sans compte</button></p></div></dialog>
 <dialog id="sp"><div class="mh"><strong id="spt">Mon espace</strong><button data-close aria-label="Fermer">&times;</button></div><div class="mb" id="spc"></div></dialog>
@@ -439,7 +442,7 @@ if(Date.now()-last<12e4){toast("Veuillez patienter 2 minutes avant un nouvel avi
 const v=i=>$("#j"+i).value.trim(),o={type:v(0),titre:v(1),domaine:v(2),contrat:v(3),ville:v(4),description:v(5),nom:v(6),tel:tel(v(7)),uid:ME.uid,createdAt:Date.now()},b=$("#jf button[type=submit]");b.disabled=true;
 try{await jadd(o);try{localStorage.setItem("ms_jl",String(Date.now()))}catch(x){}$("#jm").close();e.target.reset();toast("Avis publié : merci !");await jload()}catch(x){toast("Erreur : avis non publié, réessayez")}b.disabled=false};
 window.jd=jdraw;jload();
-Object.assign(EN,{"Mon compte": "My account", "Mon espace": "My space", "Bienvenue sur MaxServiceBF": "Welcome to MaxServiceBF", "Connexion": "Log in", "Inscription": "Sign up", "Adresse e-mail": "E-mail address", "Entrez une adresse e-mail valide": "Enter a valid e-mail address", "Mot de passe": "Password", "Minimum 6 caractères": "Minimum 6 characters", "Se connecter": "Log in", "Mot de passe oublié ?": "Forgot password?", "Ville": "City", "Numéro d'appel": "Call number", "Créer mon compte": "Create my account", "Continuer sans compte": "Continue without an account", "Produits des boutiques partenaires. Commandez en quelques clics et payez par Mobile Money.": "Products from partner shops. Order in a few clicks and pay by Mobile Money.", "Prix du service : 1 000 FCFA": "Service price: 1,000 FCFA", "Commande": "Order", "Suggestions": "Suggestions", "Une idée pour améliorer Max Service ? Dites-le-nous.": "Got an idea to improve Max Service? Tell us.", "Votre suggestion": "Your suggestion", "Envoyer ma suggestion": "Send my suggestion", "Don": "Donate", "Faire un don": "Make a donation", "Soutenez Max Service : chaque don nous aide à développer le site et ses services. Merci !": "Support Max Service: every donation helps us develop the site and its services. Thank you!", "Montant du don (FCFA)": "Donation amount (FCFA)", "Autre montant (FCFA)": "Other amount (FCFA)", "Donner avec Orange Money": "Donate with Orange Money", "Donner avec Moov Money": "Donate with Moov Money", "Copier le numéro Wave": "Copy Wave number", "Connectez-vous pour publier un avis": "Log in to post a notice", "Connectez-vous pour envoyer une suggestion": "Log in to send a suggestion", "Connectez-vous pour commander": "Log in to order", "Merci pour votre suggestion !": "Thank you for your suggestion!", "Entrez d'abord le montant du don": "Enter the donation amount first", "Se déconnecter": "Log out", "Chargement…": "Loading…"});
+Object.assign(EN,{"Mon compte": "My account", "Mon espace": "My space", "Bienvenue sur MaxServiceBF": "Welcome to MaxServiceBF", "Connexion": "Log in", "Inscription": "Sign up", "Adresse e-mail": "E-mail address", "Entrez une adresse e-mail valide": "Enter a valid e-mail address", "Mot de passe": "Password", "Minimum 8 caractères": "Minimum 8 characters", "Se connecter": "Log in", "Mot de passe oublié ?": "Forgot password?", "Ville": "City", "Numéro d'appel": "Call number", "Créer mon compte": "Create my account", "Continuer sans compte": "Continue without an account", "Produits des boutiques partenaires. Commandez en quelques clics et payez par Mobile Money.": "Products from partner shops. Order in a few clicks and pay by Mobile Money.", "Prix du service : 1 000 FCFA": "Service price: 1,000 FCFA", "Commande": "Order", "Suggestions": "Suggestions", "Une idée pour améliorer Max Service ? Dites-le-nous.": "Got an idea to improve Max Service? Tell us.", "Votre suggestion": "Your suggestion", "Envoyer ma suggestion": "Send my suggestion", "Don": "Donate", "Faire un don": "Make a donation", "Soutenez Max Service : chaque don nous aide à développer le site et ses services. Merci !": "Support Max Service: every donation helps us develop the site and its services. Thank you!", "Montant du don (FCFA)": "Donation amount (FCFA)", "Autre montant (FCFA)": "Other amount (FCFA)", "Donner avec Orange Money": "Donate with Orange Money", "Donner avec Moov Money": "Donate with Moov Money", "Copier le numéro Wave": "Copy Wave number", "Connectez-vous pour publier un avis": "Log in to post a notice", "Connectez-vous pour envoyer une suggestion": "Log in to send a suggestion", "Connectez-vous pour commander": "Log in to order", "Merci pour votre suggestion !": "Thank you for your suggestion!", "Entrez d'abord le montant du don": "Enter the donation amount first", "Se déconnecter": "Log out", "Chargement…": "Loading…"});
 const ADMIN_EMAIL="badobalimaxime@gmail.com";
 let ME=null,CO=null,SPST=null;
 const FH=()=>{const x={"Content-Type":"application/json"};if(ME&&ME.t)x.Authorization="Bearer "+ME.t;return x};
@@ -466,8 +469,9 @@ const MSG="Champs obligatoires manquants (*) : vérifiez les champs en rouge";
 const atab=t=>{$$("#at button").forEach(b=>b.classList.toggle("on",b.dataset.at===t));$("#fi").hidden=t!=="in";$("#fu").hidden=t!=="up"};
 function done(){$("#au").close();hi();toast(welcome())}
 $("#fi").onsubmit=async e=>{e.preventDefault();if(!check("fi")){toast(MSG);return}
-try{setME(await aut("signInWithPassword",{email:$("#i1").value.trim(),password:$("#i2").value,returnSecureToken:true}));ME.profile=await getDoc("users/"+ME.uid);done()}catch(x){toast(x.message)}};
-$("#fu").onsubmit=async e=>{e.preventDefault();if(!check("fu")){toast(MSG);return}const v=i=>$("#u"+i).value.trim();
+let lk=0;try{lk=+sessionStorage.getItem("ms_lk")||0}catch(q){}if(Date.now()<lk){toast("Trop d'essais : réessayez dans "+Math.ceil((lk-Date.now())/1000)+" secondes");return}
+try{setME(await aut("signInWithPassword",{email:$("#i1").value.trim(),password:$("#i2").value,returnSecureToken:true}));ME.profile=await getDoc("users/"+ME.uid);try{sessionStorage.setItem("ms_lf","0")}catch(q){}done()}catch(x){lockFail();toast(x.message)}};
+$("#fu").onsubmit=async e=>{e.preventDefault();if(!check("fu")){toast(MSG);return}if($("#u9").value.length<8){toast("Mot de passe : 8 caractères minimum");$("#u9").classList.add("bad");return}const v=i=>$("#u"+i).value.trim();
 try{setME(await aut("signUp",{email:v(8),password:$("#u9").value,returnSecureToken:true}));const pr={prenom:v(1),nom:v(2),naissance:v(3),pays:v(4),ville:v(5),wa:waFull(v(6),v(4)),email:v(8),createdAt:Date.now()};await setDoc("users/"+ME.uid,pr);ME.profile=pr;done()}catch(x){toast(/permission|PERMISSION/.test(x.message)?"Compte créé, mais le profil n'a pas pu être enregistré : les règles Firestore doivent être mises à jour.":x.message)}};
 $("#fpw").onclick=async()=>{const m=$("#i1").value.trim();if(!m){toast("Entrez d'abord votre e-mail");$("#i1").focus();return}try{await aut("sendOobCode",{requestType:"PASSWORD_RESET",email:m});toast("Lien de réinitialisation envoyé par e-mail")}catch(x){toast(x.message)}};
 $("#gst").onclick=()=>$("#au").close();
@@ -523,7 +527,7 @@ else h+=`<h4>${esc(st.name)}</h4><div class="kp"><div><b>${paid.size}</b>Clients
 h+=asH(R[7]);
 h+=`<h4>Mes commandes</h4>`+(bo.length?bo.map(o=>ordH(o,"Référence : "+esc(o.id.slice(0,6)))).join(""):'<p class="hint">Aucune commande.</p>');
 if(adm)h+=`<h4>Suggestions (${R[6].length})</h4>`+R[6].map(s=>`<div class="ord">${esc(s.message)}<br><span class="meta">${esc(s.nom)} · ${ago(s.createdAt)}</span></div>`).join("");
-el.innerHTML=h}catch(x){el.innerHTML='<p class="hint">Impossible de charger votre espace. Vérifiez votre connexion.</p>'}}
+h+=secH(adm);el.innerHTML=h}catch(x){el.innerHTML='<p class="hint">Impossible de charger votre espace. Vérifiez votre connexion.</p>'}}
 $("#spc").addEventListener("change",async e=>{if(e.target.id==="pr4"){try{PRI=await Promise.all([...e.target.files].slice(0,3).map(rz))}catch(x){PRI=[];toast("Image illisible")}$("#prv").innerHTML=PRI.map(s=>`<img src="${s}" alt="">`).join("")}});
 $("#spc").addEventListener("click",async e=>{const t=e.target;
 if(t.closest("[data-out]")){ME=null;try{localStorage.removeItem("ms_auth")}catch(x){}$("#sp").close();hi();toast("Déconnecté");return}
@@ -539,7 +543,7 @@ if(f==="asf"){await setDoc("assistants/"+ME.uid,{name:v("as0")||"Assistant",acti
 if(f==="prf"){const pr=Math.round(+v("pr2"));if(!(pr>0))return;const o={storeId:ME.uid,storeName:SPST.name,name:v("pr1"),price:pr,description:v("pr3"),wa:tel(v("pr5")),createdAt:Date.now()};PRI.forEach((s,i)=>{o[i?"img"+(i+1):"img"]=s});await addDoc("products",o);PRI=[];toast("Produit publié : visible par tous !");await mload()}
 if(f==="cdf"){const c=v("cd1").toUpperCase().replace(/[^A-Z0-9]/g,""),pc=Math.round(+v("cd2"));if(!c&&!pc){toast("Remplissez le code et le pourcentage");return}if(c.length<3||!(pc>=1&&pc<=90)){toast("Code : 3 à 12 lettres/chiffres, réduction de 1 à 90 %");return}await setDoc("codes/"+ME.uid+"_"+c,{storeId:ME.uid,code:c,percent:pc,createdAt:Date.now()});toast("Code créé !")}
 await spr()}catch(x){toast(errm(x))}});
-async function boot(){let r=null;try{r=localStorage.getItem("ms_auth")}catch(e){}
+async function boot(){let r=null;try{const l=+localStorage.getItem("ms_last")||0;if(l&&Date.now()-l>12096e5)localStorage.removeItem("ms_auth");localStorage.setItem("ms_last",String(Date.now()));r=localStorage.getItem("ms_auth")}catch(e){}
 if(r){try{ME={r,exp:0,uid:"",t:"",email:""};await fresh();ME.profile=await getDoc("users/"+ME.uid)}catch(e){ME=null}}
 hi();const qa=new URLSearchParams(location.search).get("a"),ml=mload();if(qa)ml.then(()=>openAssistant(qa));let g=null;try{g=sessionStorage.getItem("ms_guest")}catch(e){}if(!ME&&!g)setTimeout(openAu,500)}
 boot();
@@ -633,6 +637,31 @@ function cdraw(){const q=nz($("#cq").value).trim(),a=MP.filter(x=>!q||nz([x.name
 async function openCat(){$("#cq").value="";$("#cn").textContent="Chargement…";$("#cg").innerHTML="";$("#cat").showModal();if(!MP.length){try{await mload()}catch(e){}}cdraw()}
 $("#cq").oninput=cdraw;document.addEventListener("click",e=>{if(e.target.closest("[data-cat]"))openCat()});
 Object.assign(EN,{"Parcourez tous les produits en vente, ou dites-nous ce que vous cherchez.":"Browse all products for sale, or tell us what you are looking for.","Tous les produits en vente":"All products for sale","Je ne trouve pas : faire une demande":"I can't find it: make a request","Rechercher dans tous les produits…":"Search all products…","Rechercher dans tous les produits":"Search all products"});
+
+/* ===== Sécurité et sauvegarde ===== */
+function lockFail(){try{const n=(+sessionStorage.getItem("ms_lf")||0)+1;sessionStorage.setItem("ms_lf",String(n));if(n>=5){sessionStorage.setItem("ms_lk",String(Date.now()+6e4));sessionStorage.setItem("ms_lf","0")}}catch(e){}}
+const BKC=["users","stores","assistants","products","codes","orders","suggestions","avis","stats"];
+const dl=(o,n)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:"application/json"}));a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2e4)};
+const today=()=>new Date().toISOString().slice(0,10);
+const secH=adm=>{let l=0;try{l=+localStorage.getItem("ms_bk")||0}catch(e){}const d=l?Math.floor((Date.now()-l)/864e5):-1;
+let x=`<h4>Mes données</h4><p class="hint">Téléchargez une copie de vos informations, ou supprimez définitivement votre compte.</p><div class="acts2"><button class="btn bo" data-bk="my">Télécharger mes données</button><button class="btn bl" style="color:#dc2626;border-color:#dc2626" data-bk="del">Supprimer mon compte</button></div>`;
+if(adm)x+=`<h4>Sauvegarde du site (administrateur)</h4><p class="hint" style="${d<0||d>7?"color:#dc2626":""}">${d<0?"Aucune sauvegarde enregistrée : faites-en une maintenant.":"Dernière sauvegarde : il y a "+d+" jour(s)."+(d>7?" Pensez à en refaire une.":"")}</p><button class="btn bg" style="width:100%" data-bk="all">Télécharger la sauvegarde complète</button><label for="rsf" style="margin-top:12px">Restaurer une sauvegarde (fichier .json)</label><input id="rsf" type="file" accept="application/json,.json"><p id="bkp" class="hint"></p>`;return x};
+async function fullBackup(){if(!isAdm())return;const out={app:"max-service-bf",version:1,date:new Date().toISOString(),data:{}},st=t=>{const e=$("#bkp");if(e)e.textContent=t};
+try{for(const c of BKC){const docs=[];let tk="";do{const r=await fr("/"+c+"?pageSize=100"+(tk?"&pageToken="+encodeURIComponent(tk):""),{method:"GET"});((r&&r.documents)||[]).forEach(d=>docs.push({id:d.name.split("/").pop(),fields:d.fields||{}}));tk=(r&&r.nextPageToken)||""}while(tk);out.data[c]=docs;st("Lecture : "+c+" ("+docs.length+")…")}
+dl(out,"sauvegarde-max-service-"+today()+".json");try{localStorage.setItem("ms_bk",String(Date.now()))}catch(e){}st("Sauvegarde téléchargée : "+BKC.map(c=>c+" "+out.data[c].length).join(", ")+".");toast("Sauvegarde téléchargée")}catch(x){st("Échec de la sauvegarde : "+errm(x));toast(errm(x))}}
+async function restoreBk(f){if(!isAdm())return;const st=t=>{const e=$("#bkp");if(e)e.textContent=t};let j;try{j=JSON.parse(await f.text())}catch(e){st("Fichier illisible.");return}
+if(!j||j.app!=="max-service-bf"||!j.data){st("Ce fichier n'est pas une sauvegarde Max Service.");return}
+let n=0;BKC.forEach(c=>{n+=(j.data[c]||[]).length});if(!n){st("La sauvegarde est vide.");return}
+if(!confirm("Restaurer "+n+" documents ? Les documents existants ayant le même identifiant seront remplacés."))return;
+let ok=0,ko=0;for(const c of BKC)for(const d of (j.data[c]||[])){if(!/^[A-Za-z0-9_\-]{1,200}$/.test(d.id||"")||!d.fields){ko++;continue}try{await fr("/"+c+"/"+d.id,{method:"PATCH",body:JSON.stringify({fields:d.fields})});ok++}catch(e){ko++}st("Restauration : "+(ok+ko)+" / "+n)}
+st("Restauration terminée : "+ok+" documents rétablis, "+ko+" échecs.");toast("Restauration terminée")}
+async function myData(){try{const u=ME.uid,g=p=>getDoc(p).catch(()=>null),[pf,st,as,pr,co,ob,os]=await Promise.all([g("users/"+u),g("stores/"+u),g("assistants/"+u),qry("products",[["storeId",u]]),qry("codes",[["storeId",u]]),qry("orders",[["buyerUid",u]]),qry("orders",[["storeId",u]])]);
+dl({app:"max-service-bf",date:new Date().toISOString(),email:ME.email,profil:pf,boutique:st,assistant:as,produits:pr,codes:co,mes_commandes:ob,commandes_recues:os},"mes-donnees-max-service-"+today()+".json");toast("Vos données sont téléchargées")}catch(x){toast(errm(x))}}
+async function delAcc(){if(!ME||!confirm("Supprimer définitivement votre compte, votre boutique, vos produits et votre assistant ? Cette action est irréversible."))return;
+try{const u=ME.uid;for(const x of await qry("products",[["storeId",u]]))await delDoc("products/"+x.id);for(const x of await qry("codes",[["storeId",u]]))await delDoc("codes/"+x.id);await delDoc("assistants/"+u);await delDoc("stores/"+u);await delDoc("users/"+u);await fresh();await aut("delete",{idToken:ME.t});
+ME=null;try{localStorage.removeItem("ms_auth")}catch(e){}if($("#sp").open)$("#sp").close();hi();toast("Votre compte a été supprimé")}catch(x){toast("Suppression incomplète : reconnectez-vous puis réessayez")}}
+$("#spc").addEventListener("click",e=>{const b=e.target.closest("[data-bk]");if(!b)return;({my:myData,del:delAcc,all:fullBackup})[b.dataset.bk]()});
+$("#spc").addEventListener("change",e=>{if(e.target.id==="rsf"&&e.target.files[0])restoreBk(e.target.files[0])});
 </script>
 </body>
 </html>
