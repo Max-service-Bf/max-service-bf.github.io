@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://maxassistant.badobalimaxime.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob:; connect-src 'self' https://accounts.google.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://maxassistant.badobalimaxime.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://accounts.google.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{if(window.top!==window.self)document.documentElement.style.display="none"}catch(e){document.documentElement.style.display="none"}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -156,6 +156,18 @@ input[type=checkbox].bad{outline:2px solid #dc2626}
 .badge{padding:5px 9px}.badge i{width:10px;height:10px}
 .nb{position:absolute;top:2px;right:4px;background:#dc2626;color:#fff;border-radius:99px;font-size:.65rem;font-weight:700;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px;font-family:Sora,sans-serif}
 .bnav button{position:relative}
+#au.authp{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border:0;border-radius:0;padding:0;background:linear-gradient(165deg,#0F172A 0%,#123049 58%,#0a5a49 130%);color:#fff;overflow:auto}
+.authw{max-width:440px;margin:0 auto;padding:22px 18px 40px}
+.axb{position:fixed;top:12px;right:14px;z-index:2;background:rgba(255,255,255,.14);border:0;color:#fff;width:42px;height:42px;border-radius:50%;font-size:1.6rem;cursor:pointer}
+.authh{display:flex;flex-direction:column;align-items:center;gap:8px;margin:16px 0 18px}.authh img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid var(--g)}.abrand{font-weight:800;font-size:1.4rem}.abrand b{color:var(--g)}
+.authc{background:#fff;color:var(--t);border-radius:22px;padding:22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.authc h1{font-size:1.5rem;font-weight:800;line-height:1.2;margin-bottom:4px}.asub{color:var(--m);font-size:.9rem;margin-bottom:16px}
+.soc{display:grid;gap:10px}.sbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border:1px solid var(--l);background:#fff;border-radius:12px;font:600 .92rem Sora,sans-serif;color:var(--t);cursor:pointer;position:relative;padding:0 14px}
+.sbtn i{font-size:1.15rem}.sbtn.soon{opacity:.62}.sbtn small{position:absolute;right:10px;font-size:.62rem;background:#EEF2F7;border-radius:99px;padding:2px 8px;color:var(--m);font-weight:600}
+.or{display:flex;align-items:center;gap:10px;margin:18px 0 4px;color:var(--m);font-size:.8rem}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--l)}
+.aswitch{text-align:center;margin-top:16px;font-size:.88rem}.authw>.aswitch{color:#CBD5E1}.authw>.aswitch .lnk{color:#fff}
+.aerr{color:#fecaca;text-align:center;margin-top:12px;font-size:.85rem;min-height:1em}
+.ckl.cons{align-items:flex-start;font-weight:400;font-size:.82rem;margin-top:14px}.ckl.cons .lnk{display:inline;font-size:inherit;padding:0;margin:0}
 </style>
 </head>
 <body>
@@ -330,19 +342,41 @@ input[type=checkbox].bad{outline:2px solid #dc2626}
 <div class="ckw"><input type="checkbox" id="j8" required><label for="j8">Je certifie que cet avis est véridique et que je ne demande aucun frais.</label></div>
 <button class="btn bg" type="submit" style="width:100%;margin-top:18px"><i class="fa-solid fa-paper-plane"></i> Publier l'avis</button>
 </form></dialog>
-<dialog id="au"><div class="mh"><strong>Bienvenue sur MaxServiceBF</strong><button data-close aria-label="Fermer">&times;</button></div>
-<div class="mb"><div class="tabs" id="at"><button class="on" data-at="in">Connexion</button><button data-at="up">Inscription</button></div>
+<dialog id="au" class="authp"><button class="axb" data-close aria-label="Fermer">&times;</button>
+<div class="authw"><div class="authh"><img id="alogo" alt="" width="68" height="68"><div class="abrand">Max<b>Service</b>BF</div></div>
+<section class="authc" id="pgIn"><h1>Se connecter</h1><p class="asub">Rejoins MaxServiceBF en moins d'une minute.</p>
+<div class="soc"><button type="button" class="sbtn" data-sso="google" data-mode="in"><i class="fa-brands fa-google" style="color:#EA4335"></i> Continuer avec Google</button><button type="button" class="sbtn" data-sso="phone" data-mode="in"><i class="fa-solid fa-mobile-screen-button"></i> Continuer avec mon numéro</button></div>
+<div class="or"><span>ou avec ton e-mail</span></div>
 <form id="fi" novalidate><label for="i1">Adresse e-mail</label><input id="i1" type="email" data-any required autocomplete="email"><span class="err">Entrez une adresse e-mail valide</span>
 <label for="i2">Mot de passe</label><input id="i2" type="password" required autocomplete="current-password"><span class="err">Minimum 8 caractères</span>
 <button class="btn bg" type="submit" style="width:100%;margin-top:18px">Se connecter</button><p class="hint"><button type="button" class="lnk" id="fpw">Mot de passe oublié ?</button></p></form>
-<form id="fu" novalidate hidden><div class="row"><div><label for="u1">Prénom</label><input id="u1" required autocomplete="given-name" maxlength="60"><span class="err">Champ requis</span></div><div><label for="u2">Nom</label><input id="u2" required autocomplete="family-name" maxlength="60"><span class="err">Champ requis</span></div></div>
+<p class="aswitch">Pas encore de compte ? <button type="button" class="lnk" data-go="pgUp">Créer un compte</button></p></section>
+<section class="authc" id="pgUp" hidden><h1>Créer un compte</h1><p class="asub">Rejoins MaxServiceBF en moins d'une minute.</p>
+<div class="soc"><button type="button" class="sbtn" data-sso="google" data-mode="up"><i class="fa-brands fa-google" style="color:#EA4335"></i> Continuer avec Google</button><button type="button" class="sbtn" data-sso="phone" data-mode="up"><i class="fa-solid fa-mobile-screen-button"></i> Continuer avec mon numéro</button></div>
+<div class="or"><span>ou avec ton e-mail</span></div>
+<form id="fu" novalidate><div class="row"><div><label for="u1">Prénom</label><input id="u1" required autocomplete="given-name" maxlength="60"><span class="err">Champ requis</span></div><div><label for="u2">Nom</label><input id="u2" required autocomplete="family-name" maxlength="60"><span class="err">Champ requis</span></div></div>
 <div class="row"><div><label for="u3">Date de naissance</label><input id="u3" type="date" required><span class="err">Date requise</span></div><div><label for="u4">Pays (indicatif)</label><select id="u4" required></select><span class="err">Champ requis</span></div></div>
 <label for="u5">Ville</label><input id="u5" required maxlength="80"><span class="err">Champ requis</span>
 <label for="u6">Numéro WhatsApp (<span id="u6d">+226</span>)</label><input id="u6" type="tel" inputmode="tel" required maxlength="20"><span class="err">Numéro invalide (8 chiffres minimum)</span>
 <label for="u8">Adresse e-mail</label><input id="u8" type="email" data-any required autocomplete="email" maxlength="120"><span class="err">Entrez une adresse e-mail valide</span>
 <label for="u9">Mot de passe</label><input id="u9" type="password" required autocomplete="new-password"><span class="err">Minimum 8 caractères</span>
-<button class="btn bg" type="submit" style="width:100%;margin-top:18px">Créer mon compte</button></form>
-<p class="hint"><button type="button" class="lnk" id="gst">Continuer sans compte</button></p></div></dialog>
+<label class="ckl cons"><input type="checkbox" id="u10" required><span>J'accepte les <button type="button" class="lnk" data-legal="cgu">conditions d'utilisation</button> et la <button type="button" class="lnk" data-legal="pc">politique de confidentialité</button>.</span></label><button class="btn bg" type="submit" style="width:100%;margin-top:18px">Créer mon compte</button></form>
+<p class="aswitch">Déjà un compte ? <button type="button" class="lnk" data-go="pgIn">Se connecter</button></p></section>
+<section class="authc" id="pgPh" hidden><h1 id="phT">Connexion par numéro</h1><p class="asub" id="phS"></p>
+<form id="fph" novalidate><label for="ph1">Pays (indicatif)</label><select id="ph1" required></select>
+<label for="ph2">Numéro de téléphone (<span id="ph2d">+226</span>)</label><input id="ph2" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel"><span class="err">Numéro invalide (8 chiffres minimum)</span>
+<label for="ph3">Mot de passe</label><input id="ph3" type="password" required autocomplete="current-password"><span class="err">Champ requis</span>
+<button class="btn bg" type="submit" style="width:100%;margin-top:18px">Se connecter</button></form>
+<p class="aswitch"><button type="button" class="lnk" data-go="pgIn">← Retour</button></p></section>
+<section class="authc" id="pgPr" hidden><h1>Termine ton profil</h1><p class="asub">Encore quelques informations pour finaliser ton compte MaxServiceBF.</p>
+<form id="fcp" novalidate><div class="row"><div><label for="cp1">Prénom</label><input id="cp1" required maxlength="60" autocomplete="given-name"><span class="err">Champ requis</span></div><div><label for="cp2">Nom</label><input id="cp2" required maxlength="60" autocomplete="family-name"><span class="err">Champ requis</span></div></div>
+<div class="row"><div><label for="cp3">Date de naissance</label><input id="cp3" type="date" required><span class="err">Date requise</span></div><div><label for="cp4">Pays (indicatif)</label><select id="cp4" required></select></div></div>
+<label for="cp5">Ville</label><input id="cp5" required maxlength="80"><span class="err">Champ requis</span>
+<label for="cp6">Numéro WhatsApp (<span id="cp6d">+226</span>)</label><input id="cp6" type="tel" inputmode="tel" required maxlength="20"><span class="err">Numéro invalide (8 chiffres minimum)</span>
+<label class="ckl cons"><input type="checkbox" id="cp7" required><span>J'accepte les <button type="button" class="lnk" data-legal="cgu">conditions d'utilisation</button> et la <button type="button" class="lnk" data-legal="pc">politique de confidentialité</button>.</span></label><button class="btn bg" type="submit" style="width:100%;margin-top:18px">Terminer</button></form>
+<p class="aswitch"><button type="button" class="lnk" data-go="out">Annuler et me déconnecter</button></p></section>
+<p class="aerr" id="ae" role="alert"></p>
+<p class="aswitch"><button type="button" class="lnk" id="gst">Continuer sans compte</button></p></div></dialog>
 <dialog id="sp"><div class="mh"><strong id="spt">Mon espace</strong><button data-close aria-label="Fermer">&times;</button></div><div class="mb" id="spc"></div></dialog>
 <dialog id="cat"><div class="mh"><strong>Tous les produits en vente</strong><button data-close aria-label="Fermer">&times;</button></div><div class="mb">
 <input id="cq" type="search" placeholder="Rechercher dans tous les produits…" aria-label="Rechercher dans tous les produits" style="margin-top:14px"><p id="cn" class="hint"></p>
@@ -473,11 +507,11 @@ function hi(){$("#hi").hidden=!ME;if(ME)$("#hit").textContent=welcome()}
 const j0=window.jd;window.jd=()=>{j0();hi()};
 const openAu=()=>{if(!$("#au").open)$("#au").showModal()};
 const MSG="Champs obligatoires manquants (*) : vérifiez les champs en rouge";
-const atab=t=>{$$("#at button").forEach(b=>b.classList.toggle("on",b.dataset.at===t));$("#fi").hidden=t!=="in";$("#fu").hidden=t!=="up"};
+const atab=t=>authPage(t==="up"?"pgUp":"pgIn");
 function done(){$("#au").close();hi();toast(welcome())}
 $("#fi").onsubmit=async e=>{e.preventDefault();if(!check("fi")){toast(MSG);return}
 let lk=0;try{lk=+sessionStorage.getItem("ms_lk")||0}catch(q){}if(Date.now()<lk){toast("Trop d'essais : réessayez dans "+Math.ceil((lk-Date.now())/1000)+" secondes");return}
-try{setME(await aut("signInWithPassword",{email:$("#i1").value.trim(),password:$("#i2").value,returnSecureToken:true}));ME.profile=await getDoc("users/"+ME.uid);try{sessionStorage.setItem("ms_lf","0")}catch(q){}done()}catch(x){lockFail();toast(x.message)}};
+try{setME(await aut("signInWithPassword",{email:$("#i1").value.trim(),password:$("#i2").value,returnSecureToken:true}));ME.profile=await getDoc("users/"+ME.uid);try{sessionStorage.setItem("ms_lf","0")}catch(q){}if(!ME.profile){showProfile({});return}done()}catch(x){lockFail();toast(x.message)}};
 $("#fu").onsubmit=async e=>{e.preventDefault();if(!check("fu")){toast(MSG);return}if($("#u9").value.length<8){toast("Mot de passe : 8 caractères minimum");$("#u9").classList.add("bad");return}const v=i=>$("#u"+i).value.trim();
 try{setME(await aut("signUp",{email:v(8),password:$("#u9").value,returnSecureToken:true}));const pr={prenom:v(1),nom:v(2),naissance:v(3),pays:v(4),ville:v(5),wa:waFull(v(6),v(4)),email:v(8),createdAt:Date.now()};await setDoc("users/"+ME.uid,pr);ME.profile=pr;done()}catch(x){toast(/permission|PERMISSION/.test(x.message)?"Compte créé, mais le profil n'a pas pu être enregistré : les règles Firestore doivent être mises à jour.":x.message)}};
 $("#fpw").onclick=async()=>{const m=$("#i1").value.trim();if(!m){toast("Entrez d'abord votre e-mail");$("#i1").focus();return}try{await aut("sendOobCode",{requestType:"PASSWORD_RESET",email:m});toast("Lien de réinitialisation envoyé par e-mail")}catch(x){toast(x.message)}};
@@ -707,6 +741,35 @@ async function badge(){if(!ME){setNb(0);return}let n=0;try{const so=+localStorag
 const _hi=hi;hi=function(){_hi();badge();try{jdraw();draw()}catch(e){}};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)badge()});
 vload();badge();
+
+/* ===== Connexion v2 : pages séparées + connexion rapide ===== */
+const SOCIAL={google:"721323453211-meo6ci3m30kpo5vc6jfpj6obb25tqot4.apps.googleusercontent.com",phone:true};
+const SSN={google:"Google"};
+let PHM="in";
+const isPseudo=e=>/@phone\.maxservice\.bf$/i.test(e||"");
+const loadJs=src=>new Promise((ok,ko)=>{if(document.querySelector('script[data-ld="'+src+'"]'))return ok();const s=document.createElement("script");s.src=src;s.async=true;s.dataset.ld=src;s.onload=ok;s.onerror=()=>ko(new Error("load"));document.head.append(s)});
+function authPage(p,mode){["pgIn","pgUp","pgPh","pgPr"].forEach(i=>{$("#"+i).hidden=i!==p});if(p==="pgPh"){PHM=mode==="up"?"up":"in";$("#phT").textContent=PHM==="up"?"Inscription par numéro":"Connexion par numéro";$("#phS").textContent=PHM==="up"?"Crée ton compte avec ton numéro et choisis un mot de passe (8 caractères minimum).":"Entre ton numéro et ton mot de passe.";$("#fph button[type=submit]").textContent=PHM==="up"?"Créer mon compte":"Se connecter";$("#ph3").autocomplete=PHM==="up"?"new-password":"current-password"}$("#ae").textContent="";$("#au").scrollTop=0}
+function signOutLocal(){ME=null;try{localStorage.removeItem("ms_auth")}catch(e){}hi()}
+$("#alogo").src=document.querySelector('link[rel=icon]').href;
+["cp4","ph1"].forEach(i=>{$("#"+i).innerHTML=COUNTRIES.map(c=>`<option value="${c[0]}">${c[0]} (+${c[1]})</option>`).join("");$("#"+i).value="Burkina Faso"});
+$("#ph1").onchange=()=>{$("#ph2d").textContent="+"+dialOf($("#ph1").value)};$("#cp4").onchange=()=>{$("#cp6d").textContent="+"+dialOf($("#cp4").value)};
+$$("[data-sso]").forEach(b=>{const k=b.dataset.sso;if(k!=="phone"&&!SOCIAL[k]){b.classList.add("soon");b.insertAdjacentHTML("beforeend","<small>Bientôt</small>")}});
+async function afterAuth(pre){let p=null;try{p=await getDoc("users/"+ME.uid)}catch(e){}ME.profile=p;if(p){try{sessionStorage.setItem("ms_lf","0")}catch(q){}done();return}showProfile(pre)}
+function showProfile(pre){pre=pre||{};const f=(pre.full||"").trim().split(/\s+/);$("#cp1").value=pre.first||f[0]||"";$("#cp2").value=pre.last||f.slice(1).join(" ")||"";$("#cp4").value=pre.pays||"Burkina Faso";$("#cp6d").textContent="+"+dialOf($("#cp4").value);$("#cp6").value=pre.wa||"";authPage("pgPr");if(!$("#au").open)$("#au").showModal()}
+async function idpLogin(pb){const r=await aut("signInWithIdp",{requestUri:location.origin,postBody:pb,returnSecureToken:true,returnIdpCredential:true});setME(r);await afterAuth({first:r.firstName||"",last:r.lastName||"",full:r.fullName||r.displayName||""})}
+async function gLogin(){await loadJs("https://accounts.google.com/gsi/client");const tk=await new Promise((ok,ko)=>{google.accounts.oauth2.initTokenClient({client_id:SOCIAL.google,scope:"openid email profile",callback:r=>r&&r.access_token?ok(r.access_token):ko(new Error("google")),error_callback:e=>ko(new Error((e&&e.type)||"popup"))}).requestAccessToken()});await idpLogin("access_token="+encodeURIComponent(tk)+"&providerId=google.com")}
+async function sso(k,mode){$("#ae").textContent="";if(k==="phone"){authPage("pgPh",mode);return}
+if(!SOCIAL[k]){toast("La connexion avec "+SSN[k]+" sera bientôt disponible");return}
+try{await gLogin()}catch(x){const m=String((x&&x.message)||"");$("#ae").textContent=/popup|closed|cancel|dismiss|denied/i.test(m)?"Connexion annulée.":"Connexion avec "+SSN[k]+" impossible pour le moment."}}
+$("#au").addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){if(g.dataset.go==="out"){signOutLocal();$("#au").close()}else authPage(g.dataset.go,g.dataset.mode);return}const s=e.target.closest("[data-sso]");if(s)sso(s.dataset.sso,s.dataset.mode)});
+$("#au").addEventListener("close",()=>{if(ME&&!ME.profile)signOutLocal();authPage("pgIn")});
+$("#fph").onsubmit=async e=>{e.preventDefault();if(!check("fph")){toast(MSG);return}
+let lk=0;try{lk=+sessionStorage.getItem("ms_lk")||0}catch(q){}if(Date.now()<lk){toast("Trop d'essais : réessayez dans "+Math.ceil((lk-Date.now())/1000)+" secondes");return}
+const raw=$("#ph2").value,pays=$("#ph1").value,pw=$("#ph3").value,mail=waFull(raw,pays)+"@phone.maxservice.bf";
+try{if(PHM==="up"){if(pw.length<8){toast("Mot de passe : 8 caractères minimum");$("#ph3").classList.add("bad");return}setME(await aut("signUp",{email:mail,password:pw,returnSecureToken:true}));ME.profile=null;$("#ph3").value="";showProfile({wa:raw,pays})}
+else{setME(await aut("signInWithPassword",{email:mail,password:pw,returnSecureToken:true}));$("#ph3").value="";await afterAuth({})}}catch(x){if(PHM==="in")lockFail();toast(x.message)}};
+$("#fcp").onsubmit=async e=>{e.preventDefault();if(!check("fcp")){toast(MSG);return}const v=i=>$("#cp"+i).value.trim(),pr={prenom:v(1),nom:v(2),naissance:v(3),pays:v(4),ville:v(5),wa:waFull(v(6),v(4)),email:isPseudo(ME.email)?"":(ME.email||""),createdAt:Date.now()};
+try{await setDoc("users/"+ME.uid,pr);ME.profile=pr;e.target.reset();$("#cp4").value="Burkina Faso";done()}catch(x){toast(errm(x))}};
 </script>
 </body>
 </html>
