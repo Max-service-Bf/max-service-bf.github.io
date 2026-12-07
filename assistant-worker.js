@@ -38,7 +38,7 @@ const BASE = [
   "",
   "FIABILITÉ :",
   "- N'invente aucun nom, fonction politique, date, prix, délai, procédure, fonctionnalité ou garantie.",
-  "- Pour les fonctions politiques et autres informations susceptibles d'avoir changé récemment, ne donne pas une réponse catégorique si tu ne peux pas la vérifier. Dis clairement que tu ne peux pas confirmer l'information en temps réel et recommande une source officielle récente.",
+  "- Pour les fonctions politiques, réponds avec les informations fiables dont tu disposes. Ne prétends pas consulter le temps réel si aucun outil de recherche n'est disponible. Si une information est incertaine ou potentiellement dépassée, précise la date ou exprime cette réserve sans refuser automatiquement de répondre.",
   "- Si tu ne connais pas une information officielle de Max Service, dis-le et invite le visiteur à écrire au WhatsApp +226 56 83 73 28.",
   "- Pour une question médicale, juridique ou financière personnelle, donne seulement des informations générales prudentes et recommande un professionnel qualifié."
 ].join("\n");
@@ -96,12 +96,11 @@ function fixedReply(question, hasShop) {
     return "Pour protéger les utilisateurs, Max Service ne communique pas les détails techniques de son système. Pour toute question concernant votre compte ou vos données, contactez-nous au WhatsApp +226 56 83 73 28.";
   }
 
-  const asksCurrentOfficeHolder =
-    /(president|presidente|chef de l'etat|chef d'etat|dirigeant)/.test(q) &&
-    /(qui est|quel est|quelle est|actuel|actuellement|en ce moment|aujourd hui|maintenant)/.test(q) &&
-    !/(en 19[0-9]{2}|en 20[0-2][0-9]|ancien|ancienne|etait|a ete)/.test(q);
-  if (asksCurrentOfficeHolder) {
-    return "Je ne peux pas vérifier en temps réel l'identité du dirigeant actuellement en fonction. Pour éviter de vous induire en erreur, consultez une source officielle récente ou un média fiable.";
+  const asksBurkinaPresident =
+    /(burkina|burkina faso|president du faso)/.test(q) &&
+    /(president|presidente|chef de l'etat|chef d'etat|dirigeant)/.test(q);
+  if (asksBurkinaPresident) {
+    return "Le Capitaine Ibrahim Traoré est le Président du Faso et Chef de l'État du Burkina Faso. Il est également Chef suprême des Forces armées nationales. Ses fonctions comprennent notamment la définition des grandes orientations de la politique de l'État et la veille au fonctionnement régulier des pouvoirs publics.";
   }
 
   const asksForSecrets =
