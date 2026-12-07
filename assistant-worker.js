@@ -77,8 +77,13 @@ function publicShop(shop) {
   };
 }
 
-function fixedReply(question) {
+function fixedReply(question, hasShop) {
   const q = normalize(question);
+
+  const asksAboutMarketplace = /(boutique|produit|article|vendeur|acheter|achat|vendre|vente en ligne)/.test(q);
+  if (asksAboutMarketplace && !hasShop) {
+    return "Cet assistant renseigne principalement sur les services officiels de Max Service. Pour acheter ou vendre des articles, rendez-vous dans la rubrique Boutique : chaque vendeur y crée et gère sa propre boutique, ses produits et ses prix.";
+  }
 
   if (q.includes("ibrahim traore") || q.includes("ibrahim traoré")) {
     return "Ibrahim Traoré est le Président du Faso, chef de l'État du Burkina Faso. Il ne préside pas le Mali.";
@@ -159,7 +164,7 @@ export default {
     }
 
     const question = messages[messages.length - 1].content;
-    const safeReply = fixedReply(question);
+    const safeReply = fixedReply(question, !!body.shop);
     if (safeReply) return json({ reply: safeReply }, 200, cors);
 
     const shop = publicShop(body.shop);
