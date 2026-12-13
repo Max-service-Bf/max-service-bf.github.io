@@ -12,10 +12,16 @@
   "lang": "fr",
   "icons": [
     {
-      "src": "brand-logo.svg?v=3",
+      "src": "brand-logo.svg?v=4",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "brand-logo.svg?v=4",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ]
 }
