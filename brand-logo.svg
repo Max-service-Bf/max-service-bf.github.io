@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="t d">
+<title id="t">MAX SERVICE — Confiant, Rapide, Sécurisé</title><desc id="d">Logo Max Service avec carte du Burkina Faso, couleurs nationales, globe et ruban bleu et or.</desc>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a6"/><stop offset=".45" stop-color="#f2b92f"/><stop offset="1" stop-color="#b66a12"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1766d4"/><stop offset=".55" stop-color="#123b8b"/><stop offset="1" stop-color="#061b4d"/></linearGradient>
+ <linearGradient id="orange" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffd65c"/><stop offset=".55" stop-color="#f28a18"/><stop offset="1" stop-color="#ffcf42"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1dbb58"/><stop offset="1" stop-color="#08723b"/></linearGradient>
+ <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff4a3c"/><stop offset="1" stop-color="#b90018"/></linearGradient>
+ <radialGradient id="globe" cx=".32" cy=".25"><stop stop-color="#fff"/><stop offset=".5" stop-color="#b8e6ff"/><stop offset="1" stop-color="#1b62bc"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="mapClip"><path d="M100 220 151 139 227 116 277 72 366 87 421 54 510 88 574 55 649 93 718 83 781 132 858 152 879 212 946 245 921 304 950 362 898 411 880 474 807 498 766 559 689 548 632 594 556 568 487 596 425 552 353 543 320 493 254 481 225 424 167 391 184 327 125 285Z"/></clipPath>
+</defs>
+<g filter="url(#shadow)">
+ <path d="M100 220 151 139 227 116 277 72 366 87 421 54 510 88 574 55 649 93 718 83 781 132 858 152 879 212 946 245 921 304 950 362 898 411 880 474 807 498 766 559 689 548 632 594 556 568 487 596 425 552 353 543 320 493 254 481 225 424 167 391 184 327 125 285Z" fill="#09285c" stroke="url(#gold)" stroke-width="13" stroke-linejoin="round"/>
+ <g clip-path="url(#mapClip)">
+  <rect x="90" y="40" width="880" height="190" fill="url(#red)"/>
+  <rect x="90" y="230" width="880" height="175" fill="#f4d13d"/>
+  <rect x="90" y="405" width="880" height="220" fill="url(#green)"/>
+ </g>
+ <path d="M523 112 544 164 600 168 556 203 571 257 523 225 475 257 490 203 446 168 502 164Z" fill="#ffdc35" stroke="#f4ad20" stroke-width="5"/>
+ <text x="180" y="405" font-family="Arial Black,Arial,sans-serif" font-size="198" font-weight="900" font-style="italic" fill="url(#blue)" stroke="#fff" stroke-width="13" paint-order="stroke" letter-spacing="-14">MAX</text>
+ <text x="536" y="405" font-family="Arial Black,Arial,sans-serif" font-size="164" font-weight="900" font-style="italic" fill="url(#orange)" stroke="#fff" stroke-width="12" paint-order="stroke" letter-spacing="-8">SERVICE</text>
+ <path d="M228 312 C390 395 610 334 801 176 C878 111 947 116 1010 155 C900 129 844 218 774 266 C585 395 390 439 228 312Z" fill="url(#orange)" stroke="#fff" stroke-width="8"/>
+ <path d="M738 230 C826 286 912 285 1003 224" fill="none" stroke="url(#blue)" stroke-width="18" stroke-linecap="round"/>
+ <circle cx="851" cy="174" r="89" fill="url(#globe)" stroke="url(#gold)" stroke-width="13"/>
+ <g fill="none" stroke="#0c3678" stroke-width="8" opacity=".9">
+  <ellipse cx="851" cy="174" rx="39" ry="83"/><ellipse cx="851" cy="174" rx="78" ry="31"/>
+  <path d="M774 174h154M790 133h122M790 215h122"/>
+ </g>
+ <path d="M826 113q-20 26-7 44l22 12 8 24-19 18-2 27 34 18 15-33-9-22 19-20-11-27-23-4-5-31Z" fill="#fff" opacity=".9"/>
+ <path d="M240 468H870" stroke="#d20d2b" stroke-width="12" stroke-linecap="round"/><path d="M270 490H840" stroke="#078b49" stroke-width="12" stroke-linecap="round"/>
+</g>
+<path d="M168 618Q600 675 1032 618" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+<text x="600" y="664" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="800" letter-spacing="5" fill="#09275a">CONFIANT • RAPIDE • SÉCURISÉ</text>
+</svg>
