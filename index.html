@@ -268,6 +268,30 @@ html.ms-standalone .ms-splash{position:fixed;inset:0;z-index:99999;display:flex;
 @media(max-width:760px){.official-hero{min-height:260px;padding:18px 0 30px}.official-hero-logo{width:min(100%,440px)}.hero-caption{bottom:-2px}.official-header-logo{width:clamp(132px,39vw,178px);height:43px}}
 @media(prefers-reduced-motion:reduce){.official-hero-logo,.logo-orbit,.ms-splash-logo,.ms-splash-aura,.ms-splash p,.ms-splash-loader:after{animation:none!important}.ms-splash{animation:none!important}}
 
+
+/* Correctifs responsive et paiement mobile */
+footer .soc{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:12px}
+footer .soc a{flex:0 0 48px;width:48px;height:48px}
+.pay{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.pay .card{min-width:0;gap:10px}
+.pay .card h3{font-size:1rem;line-height:1.3}
+.pay .num{font-size:clamp(1.15rem,4vw,1.45rem);letter-spacing:.025em;overflow-wrap:anywhere}
+.pay .btn{font-size:.82rem;padding:10px 12px;min-height:42px}
+#amt{font-size:1rem;padding:11px 14px}
+#servicePayWrap{margin:16px 0;padding:16px;border:1px solid var(--l);border-top:3px solid var(--g);border-radius:12px;background:#F8FAFC}
+#servicePayWrap h4{font-size:.98rem;margin:0 0 6px;color:var(--t)}
+#servicePayWrap p{font-size:.82rem;color:var(--m);margin:5px 0 10px}
+#servicePayWrap .service-pay-actions{display:grid;grid-template-columns:1fr;gap:8px}
+#servicePayWrap .btn{width:100%;font-size:.82rem;min-height:42px}
+#servicePayWrap .service-pay-proof{display:block;text-align:center;margin-top:10px;color:#047857;font-size:.82rem;font-weight:700}
+@media(min-width:420px){#servicePayWrap .service-pay-actions{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){
+ .pay{grid-template-columns:1fr}
+ .pay .card{padding:16px}
+ .hb{gap:7px}
+ .logo{min-width:0}
+}
+
 </style>
 </head>
 <body>
@@ -426,6 +450,17 @@ html.ms-standalone .ms-splash{position:fixed;inset:0;z-index:99999;display:flex;
 <form class="mb" id="sf" novalidate>
 <p class="req"><span style="color:#dc2626">*</span> Champ obligatoire</p>
 <label for="f0">Service sélectionné</label><input id="f0" readonly><p class="hint" id="spx" hidden>Prix du service : 1 000 FCFA</p>
+<div id="servicePayWrap" hidden>
+<h4><i class="fa-solid fa-wallet"></i> Régler ce service maintenant</h4>
+<p>Montant à régler : <strong>1 000 FCFA</strong>. Choisissez votre opérateur : le paiement s'ouvre directement depuis cette fenêtre.</p>
+<div class="service-pay-actions">
+<a class="btn bo" id="serviceOrangePay" href="tel:*144*10*56837328*1000%23"><i class="fa-solid fa-mobile-screen"></i> Orange Money</a>
+<a class="btn bg" id="serviceMoovPay" href="tel:*555*2*1*73089055%23"><i class="fa-solid fa-mobile-screen"></i> Moov Money</a>
+<button class="btn bl" type="button" data-copy="56837328" data-n="Wave"><i class="fa-regular fa-copy"></i> Copier pour Wave</button>
+</div>
+<p>Après le règlement, envoyez votre preuve de paiement pour vérification. Votre demande ne sera confirmée qu'après contrôle.</p>
+<a class="service-pay-proof" id="servicePayProof" href="https://wa.me/22656837328" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Envoyer la preuve sur WhatsApp</a>
+</div>
 <div id="cx" hidden><label for="f15">Carte virtuelle souhaitée</label><select id="f15"><option value="">Choisir la carte</option><option>Eversend</option><option>Lwili</option><option>Fusion Money</option><option>Ecobank</option><option>Autre carte (à préciser dans les infos)</option></select><span class="err">Choisissez une carte</span></div>
 <div id="vx" hidden><div class="row"><div><label for="f8">Produit à vendre</label><input id="f8"><span class="err">Champ requis</span></div><div><label for="f9">Prix souhaité (FCFA)</label><input id="f9" type="number" inputmode="numeric" min="1"><span class="err">Prix requis</span></div></div><p class="hint">Après l'envoi, ajoutez les photos du produit dans la conversation WhatsApp.</p></div>
 <div class="row"><div><label for="f1">Nom</label><input id="f1" required autocomplete="family-name"><span class="err">Champ requis</span></div><div><label for="f2">Prénom</label><input id="f2" required autocomplete="given-name"><span class="err">Champ requis</span></div></div>
@@ -539,7 +574,7 @@ const nz=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,
 $("#q").oninput=e=>{const w=nz(e.target.value).split(/[^a-z0-9]+/).filter(x=>x.length>1).map(x=>x.length>3?x.replace(/[sx]$/,""):x);let n=0;$$("#sg .card").forEach(c=>{const k=nz(c.dataset.k+" "+c.textContent),h=!w.every(x=>k.includes(x));c.hidden=h;if(!h)n++});$("#none").style.display=n?"none":"block"};
 const sm=$("#sm");
 document.addEventListener("click",e=>{
-const b=e.target.closest("[data-svc]");if(b){$("#f0").value=b.dataset.svc;$("#st").textContent=b.dataset.svc;$("#spx").hidden=!SV.some(s=>s[1]===b.dataset.svc)||NP.includes(b.dataset.svc);
+const b=e.target.closest("[data-svc]");if(b){$("#f0").value=b.dataset.svc;$("#st").textContent=b.dataset.svc;$("#spx").hidden=!SV.some(s=>s[1]===b.dataset.svc)||NP.includes(b.dataset.svc);const paidService=SV.some(s=>s[1]===b.dataset.svc)&&!NP.includes(b.dataset.svc);$("#servicePayWrap").hidden=!paidService;$("#servicePayProof").href="https://wa.me/22656837328?text="+encodeURIComponent("Bonjour Max Service, voici ma preuve de paiement pour le service : "+b.dataset.svc+". Montant : 1 000 FCFA. Merci de vérifier mon règlement.");
 const q0=ME&&ME.profile;if(q0){[[1,q0.nom],[2,q0.prenom],[3,q0.naissance],[4,q0.pays],[5,q0.wa],[16,q0.ville]].forEach(a=>{const el=$("#f"+a[0]);if(el&&!el.value&&a[1])el.value=a[1]});if(/@gmail\.com$/i.test(q0.email||"")&&!$("#f6").value)$("#f6").value=q0.email}if($("#f4").onchange)$("#f4").onchange();const cs=b.dataset.svc==="Création de cartes virtuelles";$("#cx").hidden=!cs;$("#f15").required=cs;const vs=["Devenir vendeur partenaire","Aide à la vente en ligne"].includes(b.dataset.svc);$("#vx").hidden=!vs;$("#f8").required=vs;$("#f9").required=vs;$$("#sf .bad").forEach(x=>x.classList.remove("bad"));sm.showModal();return}
 const c=e.target.closest("[data-copy]");if(c){const v=c.dataset.copy,ok=()=>toast(LANG==="en"?"Number copied: "+v+" ("+c.dataset.n+")":"Numéro "+c.dataset.n+" copié : "+v);
 (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(ok).catch(()=>{const t=document.createElement("textarea");t.value=v;document.body.append(t);t.select();document.execCommand("copy");t.remove();ok()});return}
