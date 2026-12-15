@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob:; connect-src 'self' https://accounts.google.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://maxassistant.badobalimaxime.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://accounts.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob:; connect-src 'self' https://accounts.google.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://maxassistant.badobalimaxime.workers.dev https://maxserviceplanetpay.badobalimaxime.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src https://accounts.google.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>try{if(window.top!==window.self)document.documentElement.style.display="none"}catch(e){document.documentElement.style.display="none"}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -401,7 +401,7 @@ footer .soc a{flex:0 0 48px;width:48px;height:48px}
 <div class="fm" style="margin:0 0 16px;padding:6px 20px 18px;max-width:none;color:var(--t)"><label for="amt">Montant à payer (FCFA)</label><input id="amt" type="number" inputmode="numeric" min="1" placeholder="Ex : 1000"></div>
 <div class="pay">
 <div class="card"><i class="ic fa-solid fa-mobile-screen" style="color:var(--o)"></i><h3>Orange Money</h3><div class="num">56 83 73 28</div><button class="btn bo" data-copy="56837328" data-n="Orange Money"><i class="fa-regular fa-copy"></i> Copier le numéro</button><a class="btn bg" id="po" href="#" style="margin-top:8px"><i class="fa-solid fa-phone"></i> Payer avec Orange Money</a></div>
-<div class="card"><i class="ic fa-solid fa-mobile-screen" style="color:var(--o)"></i><h3>Moov Money</h3><div class="num">73 08 90 55</div><button class="btn bo" data-copy="73089055" data-n="Moov Money"><i class="fa-regular fa-copy"></i> Copier le numéro</button><a class="btn bg" href="tel:*555*2*1*73089055%23" style="margin-top:8px"><i class="fa-solid fa-phone"></i> Payer avec Moov Money</a></div>
+<div class="card"><i class="ic fa-solid fa-mobile-screen" style="color:var(--o)"></i><h3>Moov Money</h3><div class="num">73 08 90 55</div><button class="btn bo" data-copy="73089055" data-n="Moov Money"><i class="fa-regular fa-copy"></i> Copier le numéro</button><a class="btn bg" id="pm" href="#" style="margin-top:8px"><i class="fa-solid fa-phone"></i> Payer avec Moov Money</a></div>
 <div class="card"><i class="ic fa-solid fa-wave-square" style="color:var(--o)"></i><h3>Wave</h3><div class="num">56 83 73 28</div><button class="btn bo" data-copy="56837328" data-n="Wave"><i class="fa-regular fa-copy"></i> Copier le numéro</button><p class="hint" style="color:var(--m)">Wave : copiez le numéro, ouvrez l'application Wave et envoyez le montant.</p></div>
 </div>
 <div class="note"><i class="fa-brands fa-whatsapp"></i> Après le paiement, envoyez la capture au <strong>56 83 73 28</strong> sur WhatsApp. <a href="https://wa.me/22656837328?text=Bonjour%2C%20voici%20la%20capture%20de%20mon%20paiement." target="_blank" rel="noopener" style="color:var(--o);font-weight:600">Envoyer ma capture</a></div>
@@ -478,8 +478,8 @@ footer .soc a{flex:0 0 48px;width:48px;height:48px}
 <h4><i class="fa-solid fa-wallet"></i> Régler ce service maintenant</h4>
 <p>Montant à régler : <strong>1 000 FCFA</strong>. Choisissez votre opérateur : le paiement s'ouvre directement depuis cette fenêtre.</p>
 <div class="service-pay-actions">
-<a class="btn bo" id="serviceOrangePay" href="tel:*144*10*56837328*1000%23"><i class="fa-solid fa-mobile-screen"></i> Orange Money</a>
-<a class="btn bg" id="serviceMoovPay" href="tel:*555*2*1*73089055%23"><i class="fa-solid fa-mobile-screen"></i> Moov Money</a>
+<a class="btn bo" id="serviceOrangePay" href="#"><i class="fa-solid fa-mobile-screen"></i> Orange Money</a>
+<a class="btn bg" id="serviceMoovPay" href="#"><i class="fa-solid fa-mobile-screen"></i> Moov Money</a>
 <button class="btn bl" type="button" data-copy="56837328" data-n="Wave"><i class="fa-regular fa-copy"></i> Copier pour Wave</button>
 </div>
 <p>Après le règlement, envoyez votre preuve de paiement pour vérification. Votre demande ne sera confirmée qu'après contrôle.</p>
@@ -624,7 +624,27 @@ addEventListener("appinstalled",()=>{$("#ins").hidden=true});
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 (()=>{const s=document.getElementById("msSplash");if(!s)return;const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;if(!standalone){s.remove();return}setTimeout(()=>{s.style.display="none";document.documentElement.classList.remove("ms-standalone")},5700)})();
 Object.assign(EN,{"Montant à payer (FCFA)":"Amount to pay (FCFA)","Ex : 1000":"E.g.: 1000","Payer avec Orange Money":"Pay with Orange Money","Payer avec Moov Money":"Pay with Moov Money","Wave : copiez le numéro, ouvrez l'application Wave et envoyez le montant.":"Wave: copy the number, open the Wave app and send the amount.","Entrez d'abord le montant à payer":"Enter the amount to pay first"});
-$("#po").onclick=e=>{const m=Math.round(+$("#amt").value);if(!(m>0)){e.preventDefault();toast("Entrez d'abord le montant à payer");$("#amt").focus();return}$("#po").href="tel:*144*10*56837328*"+m+"%23"};
+// PlanetPay : les montants du site sont en FCFA. Le bac à sable testé crédite 12 800 XOF pour 20 USD (taux de test 640).
+const PLANETPAY_URL="https://maxserviceplanetpay.badobalimaxime.workers.dev/create-payment";
+const PLANETPAY_TEST_XOF_PER_USD=640;
+async function lancerPlanetPay(montantXof,libelle){
+ const montant=Math.round(Number(montantXof));
+ if(!(montant>0)){toast("Montant invalide");return}
+ const reference="MS-"+Date.now()+"-"+Math.random().toString(36).slice(2,7).toUpperCase();
+ const bouton=document.activeElement;
+ if(bouton&&"disabled" in bouton)bouton.disabled=true;
+ try{
+  const response=await fetch(PLANETPAY_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({amount:Number((montant/PLANETPAY_TEST_XOF_PER_USD).toFixed(2)),reference})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||!data.success||!data.payment_url)throw new Error(data.error||"Impossible de créer le paiement.");
+  toast("Redirection vers PlanetPay…");
+  location.href=data.payment_url;
+ }catch(err){toast(err.message||"Erreur de connexion à PlanetPay.");if(bouton&&"disabled" in bouton)bouton.disabled=false}
+}
+$("#po").onclick=e=>{e.preventDefault();lancerPlanetPay($("#amt").value,"Paiement Max Service")};
+$("#pm").onclick=e=>{e.preventDefault();lancerPlanetPay($("#amt").value,"Paiement Max Service - Moov")};
+$("#serviceOrangePay").onclick=e=>{e.preventDefault();lancerPlanetPay(1000,"Service "+$("#f0").value)};
+$("#serviceMoovPay").onclick=e=>{e.preventDefault();lancerPlanetPay(1000,"Service "+$("#f0").value)};
 const FB={projectId:"max-service-bf",apiKey:"AIzaSyAnCI5cWpfzvyQOMkFinbFrxw_Y6KYNGMs"};
 Object.assign(EN,{"Emploi": "Jobs", "Emploi & recrutement": "Jobs & recruitment", "Cherchez un emploi ou recrutez : publiez un avis, il est visible tout de suite par tous les visiteurs.": "Look for a job or recruit: post a notice, it is instantly visible to all visitors.", "Je cherche un emploi": "I'm looking for a job", "Je recrute": "I'm hiring", "Conseil sécurité : ne payez jamais pour obtenir un emploi et vérifiez l'employeur avant tout engagement.": "Safety tip: never pay to get a job and check the employer before any commitment.", "Tous": "All", "Recrutements": "Recruitments", "Demandes d'emploi": "Job requests", "Rechercher (poste, ville, domaine)…": "Search (position, city, field)…", "Rechercher un avis": "Search a notice", "Mode test : les avis ne sont visibles que sur cet appareil tant que la base de données n'est pas activée.": "Test mode: notices are only visible on this device until the database is activated.", "Publier un avis": "Post a notice", "Publier une demande d'emploi": "Post a job request", "Publier un avis de recrutement": "Post a recruitment notice", "Intitulé du poste": "Job title", "Domaine": "Field", "Choisir le domaine": "Choose the field", "Informatique": "IT", "Commerce et vente": "Sales and commerce", "Santé": "Health", "Éducation et formation": "Education and training", "BTP et construction": "Construction", "Transport et logistique": "Transport and logistics", "Restauration et hôtellerie": "Catering and hospitality", "Administration et gestion": "Administration and management", "Agriculture": "Agriculture", "Autre": "Other", "Type de contrat (optionnel)": "Contract type (optional)", "Non précisé": "Not specified", "Temps partiel": "Part-time", "Ville / Région": "City / Region", "Minimum 20 caractères": "Minimum 20 characters", "Votre nom ou entreprise": "Your name or company", "Je certifie que cet avis est véridique et que je ne demande aucun frais.": "I certify that this notice is truthful and that I do not ask for any fees.", "Publier l'avis": "Post the notice", "Recrutement": "Recruitment", "Recherche d'emploi": "Job search", "Contacter sur WhatsApp": "Contact on WhatsApp", "Signaler cet avis": "Report this notice", "Chargement…": "Loading…", "Aucun avis pour le moment. Soyez le premier à publier !": "No notices yet. Be the first to post!", "Impossible de charger les avis. Vérifiez votre connexion.": "Unable to load notices. Check your connection.", "Description trop courte (20 caractères minimum)": "Description too short (20 characters minimum)", "Veuillez patienter 2 minutes avant un nouvel avis": "Please wait 2 minutes before posting another notice", "Avis publié : merci !": "Notice posted: thank you!", "Erreur : avis non publié, réessayez": "Error: notice not posted, please try again"});
 const FBON=!!(FB.projectId&&FB.apiKey),FU="https://firestore.googleapis.com/v1/projects/"+FB.projectId+"/databases/(default)/documents";
@@ -694,7 +714,7 @@ $("#acc").onclick=acc;$("#mna").onclick=acc;$("#hib").onclick=()=>openSp();
 const sg=$("#sgf");sg.onsubmit=async e=>{e.preventDefault();if(!ME){openAu();toast("Connectez-vous pour envoyer une suggestion");return}if(!check("sgf")){toast(MSG);return}
 try{await addDoc("suggestions",{uid:ME.uid,nom:nm(),message:$("#sg1").value.trim(),createdAt:Date.now()});e.target.reset();toast("Merci pour votre suggestion !")}catch(x){toast("Erreur : suggestion non envoyée, réessayez")}};
 $("#dam").value=1000;$("#amt").value=1000;
-$("#dpo").onclick=e=>{const m=Math.round(+$("#dam").value);if(!(m>0)){e.preventDefault();toast("Entrez d'abord le montant du don");return}$("#dpo").href="tel:*144*10*56837328*"+m+"%23"};
+$("#dpo").onclick=e=>{e.preventDefault();lancerPlanetPay($("#dam").value,"Don Max Service")};
 document.addEventListener("click",e=>{const d=e.target.closest("[data-d]");if(d){$$("#dt button").forEach(x=>x.classList.toggle("on",x===d));$("#dam").value=d.dataset.d}
 const a=e.target.closest("[data-at]");if(a)atab(a.dataset.at);
 const ab=e.target.closest("#abt");if(ab){const o=$("#abx").hidden;$("#abx").hidden=!o;ab.setAttribute("aria-expanded",String(o))}
