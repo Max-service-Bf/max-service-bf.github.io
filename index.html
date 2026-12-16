@@ -908,9 +908,9 @@ $("#coc").innerHTML=`<p><b>Commande enregistrée ✅</b></p><p>Contactez le vend
 async function bump(id){try{await fresh();await fetch(FU+":commit?key="+FB.apiKey,{method:"POST",headers:FH(),body:JSON.stringify({writes:[{transform:{document:"projects/"+FB.projectId+"/databases/(default)/documents/stats/"+id,fieldTransforms:[{fieldPath:"views",increment:{integerValue:"1"}}]}}]})})}catch(e){}}
 function productSpecs(p){
 const n=(String(p.name||"")+" "+String(p.description||"")).toLocaleLowerCase("fr");
-if(/ordinateur|ordinateur portable|laptop|notebook|pc\\b/.test(n))return ["Processeur et génération","Mémoire vive (RAM)","Capacité et type de stockage (SSD ou HDD)","Taille et résolution de l'écran","Autonomie de la batterie","Système d'exploitation et accessoires","État général et garantie"];
+if(/ordinateur|ordinateur portable|laptop|notebook|pc\b/.test(n))return ["Processeur et génération","Mémoire vive (RAM)","Capacité et type de stockage (SSD ou HDD)","Taille et résolution de l'écran","Autonomie de la batterie","Système d'exploitation et accessoires","État général et garantie"];
 if(/telephone|téléphone|smartphone|iphone|samsung|tecno|redmi|infinix/.test(n))return ["Marque et modèle exacts","Mémoire RAM et stockage interne","État de la batterie","Taille et état de l'écran","Qualité des appareils photo","Accessoires fournis et garantie"];
-if(/television|télévision|smart tv|tv\\b/.test(n))return ["Taille de l'écran","Résolution de l'image","Fonctions Smart TV et applications","Connectivité HDMI, USB et Wi-Fi","Accessoires et garantie"];
+if(/television|télévision|smart tv|tv\b/.test(n))return ["Taille de l'écran","Résolution de l'image","Fonctions Smart TV et applications","Connectivité HDMI, USB et Wi-Fi","Accessoires et garantie"];
 if(/fauteuil|canape|canapé|chaise|table|lit|meuble/.test(n))return ["Dimensions et matériaux","Couleur et finition","État du produit","Conditions de livraison et de montage"];
 return ["État et caractéristiques exactes du produit","Dimensions, modèle ou référence si disponibles","Accessoires inclus","Disponibilité et conditions de livraison","Garantie ou possibilité de retour"];
 }
