@@ -428,6 +428,57 @@ footer h3{font-size:.88rem!important}
   footer{padding-bottom:74px!important}
 }
 
+
+/* Navigation compacte et catalogue produit façon boutique moderne */
+nav{align-items:center;gap:clamp(12px,1.5vw,22px);font-size:.78rem}
+nav>a{white-space:nowrap}
+.nav-more{position:relative;background:transparent;border:0;margin:0;padding:0;border-radius:0}
+.nav-more>summary{display:flex;align-items:center;gap:6px;padding:8px 0;color:#fff;font-size:.78rem;font-weight:700;border:0;background:transparent;white-space:nowrap}
+.nav-more>summary::after{content:none!important}
+.nav-more>summary i{font-size:.62rem;color:#D6A84F}
+.nav-drop{position:absolute;top:calc(100% + 10px);right:0;min-width:190px;padding:7px;background:#14284A;border:1px solid rgba(255,255,255,.12);border-radius:12px;box-shadow:0 14px 28px rgba(0,0,0,.22)}
+.nav-drop a{display:block;padding:9px 11px;border-radius:7px;color:#fff;text-decoration:none;font-size:.76rem;white-space:nowrap}
+.nav-drop a:hover{background:rgba(255,255,255,.09);color:#E9CB8B}
+#mn{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;padding:10px 14px 14px}
+#mn.on{display:grid}
+#mn a{font-size:.76rem;padding:8px 7px;border-bottom:1px solid rgba(255,255,255,.1);border-radius:6px}
+#mn #mna{grid-column:1/-1;background:rgba(255,255,255,.06)}
+.tiles.quick-links{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 22px}
+.quick-links .tile{min-height:0;padding:12px 10px;gap:5px;border-radius:12px;align-items:flex-start}
+.quick-links .tile i{width:34px;height:34px;font-size:.92rem;border-radius:9px}
+.quick-links .tile b{font-size:.78rem}
+.quick-links .tile span{font-size:.66rem;line-height:1.25}
+.market-grid .prod{display:flex;flex-direction:column}
+.market-grid .prod .product-buy{width:100%;margin-top:auto;min-height:38px;font-size:.76rem}
+.product-facts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0;padding:12px;background:#F7F9FC;border:1px solid #E5EAF1;border-radius:12px}
+.product-facts p{display:flex;flex-direction:column;gap:3px;margin:0;min-width:0}
+.product-facts span{font-size:.68rem;color:#64748B}
+.product-facts b{font-size:.8rem;overflow-wrap:anywhere}
+.product-description{margin:8px 0 14px}
+.product-description h4{margin:12px 0 5px;color:#17345D}
+.product-description p,.product-description li{font-size:.78rem;line-height:1.55;color:#475569}
+.product-description ul{padding-left:19px;margin:5px 0}
+.product-contact{width:100%;margin-top:8px;color:#17345D!important;border-color:#D6A84F!important}
+.product-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.product-gallery .pi{width:100%;max-height:220px;object-fit:contain;background:#F4F6F9;border-radius:10px}
+@media(min-width:860px){
+ .hb{height:62px}
+ nav{gap:clamp(12px,1.4vw,20px)}
+ #bur{display:none}
+}
+@media(max-width:859px){
+ nav{display:none!important}
+ #bur{display:inline-flex}
+ .tiles.quick-links{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ .quick-links .tile{padding:10px 7px}
+ .quick-links .tile span{display:none}
+}
+@media(max-width:420px){
+ .product-facts{grid-template-columns:1fr 1fr;gap:7px;padding:9px}
+ .product-facts b{font-size:.74rem}
+ .market-grid .prod .product-buy{font-size:.7rem}
+}
+
 </style>
 </head>
 <body>
@@ -436,11 +487,15 @@ footer h3{font-size:.88rem!important}
 <header><div class="c hb">
 <a href="#accueil" class="logo" aria-label="Max Service - Accueil"><img src="brand-logo.svg?v=4" alt="Logo officiel Max Service" class="official-header-logo"><span class="sr">MAX SERVICE</span></a>
 <span class="badge" title="Site actif 24h/24, 7j/7"><i></i><span class="sr">Ouvert 24h/24 - 7j/7</span></span>
-<nav><a href="#apropos">À propos</a><a href="#services">Services</a><a href="#boutique">Boutique</a><a href="#emploi">Emploi</a><a href="#paiement">Paiement</a><a href="#rdv">RDV</a><a href="#faq">FAQ</a><a href="#suggestions">Suggestions</a><a href="#don">Don</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Navigation principale">
+<a href="#boutique">Boutique</a><a href="#services">Services</a><a href="#emploi">Emploi</a>
+<details class="nav-more"><summary>Plus <i class="fa-solid fa-chevron-down"></i></summary><div class="nav-drop">
+<a href="#paiement">Paiement</a><a href="#rdv">Rendez-vous</a><a href="#don">Faire un don</a><a href="#suggestions">Suggestions</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="#apropos">À propos</a>
+</div></details></nav>
 <button id="acc" aria-label="Mon compte"><i class="fa-solid fa-user"></i></button>
-<button id="bur" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+<button id="bur" aria-label="Ouvrir le menu"><i class="fa-solid fa-bars"></i></button>
 </div>
-<div id="mn"><a href="#" id="mna">Mon compte</a><a href="#apropos">À propos</a><a href="#services">Services</a><a href="#boutique">Boutique</a><a href="#emploi">Emploi</a><a href="#paiement">Paiement</a><a href="#rdv">Prendre RDV</a><a href="#faq">FAQ</a><a href="#suggestions">Suggestions</a><a href="#don">Don</a><a href="#contact">Contact</a></div>
+<div id="mn"><a href="#" id="mna">Mon compte</a><a href="#boutique">Boutique</a><a href="#services">Services</a><a href="#emploi">Emploi</a><a href="#paiement">Paiement</a><a href="#rdv">Rendez-vous</a><a href="#don">Faire un don</a><a href="#suggestions">Suggestions</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="#apropos">À propos</a></div>
 </header>
 <div id="hi" hidden><span id="hit"></span><button class="lnk" id="hib" style="color:#052e22">Mon espace</button></div>
 
@@ -457,15 +512,11 @@ footer h3{font-size:.88rem!important}
 <div class="hero-visual official-hero" aria-label="Logo officiel Max Service animé"><div class="hero-glow"></div><div class="logo-orbit"></div><img src="brand-logo.svg?v=4" alt="MAX SERVICE — Confiant, Rapide, Sécurisé" class="official-hero-logo"><span class="hero-caption"><b>MAX SERVICE</b><span>Confiant • Rapide • Sécurisé</span></span></div>
 </div>
 </div>
-<div class="tiles">
+<div class="tiles quick-links" aria-label="Accès rapides">
+<a class="tile" href="#boutique"><i class="fa-solid fa-store"></i><b>Boutique</b><span>Voir les produits</span></a>
 <a class="tile" href="#services"><i class="fa-solid fa-list-check"></i><b>Services</b><span>Démarches et cartes</span></a>
-<a class="tile" href="#boutique"><i class="fa-solid fa-store"></i><b>Boutique</b><span>Acheter ou vendre</span></a>
 <a class="tile" href="#emploi"><i class="fa-solid fa-briefcase"></i><b>Emploi</b><span>Offres et demandes</span></a>
 <a class="tile" href="#paiement"><i class="fa-solid fa-wallet"></i><b>Paiement</b><span>Orange, Moov, Wave</span></a>
-<a class="tile" href="#rdv"><i class="fa-regular fa-calendar-check"></i><b>Rendez-vous</b><span>Réserver un créneau</span></a>
-<a class="tile" href="#don"><i class="fa-solid fa-hand-holding-heart"></i><b>Faire un don</b><span>Soutenir Max Service</span></a>
-<a class="tile" href="#suggestions"><i class="fa-regular fa-lightbulb"></i><b>Suggestions</b><span>Vos idées comptent</span></a>
-<a class="tile" href="#faq"><i class="fa-regular fa-circle-question"></i><b>FAQ</b><span>Questions fréquentes</span></a>
 </div>
 <div id="apropos">
 <button class="btn bg" id="abt" aria-expanded="false" aria-controls="abx"><i class="fa-solid fa-circle-info"></i> À propos de Max Service <i class="fa-solid fa-chevron-down"></i></button>
@@ -700,7 +751,7 @@ let MP=[];
 let BSHOP=null;
 let VER=new Set();const PLIST=["storeId","storeName","name","price","description","wa","thumb","soldOut","createdAt"];
 const IMGS=x=>[x.img,x.img2,x.img3].filter(Boolean);
-const pCard=x=>`<article class="card prod">${x.thumb?`<img class="pi" src="${esc(x.thumb)}" alt="${esc(x.name)}" loading="lazy">`:`<div class="pi ph"><i class="fa-solid fa-image"></i></div>`}${x.soldOut==="1"?'<span class="tag demande">Épuisé</span>':""}<h3>${esc(x.name)}</h3><p class="meta">${esc(x.storeName)}${VER.has(x.storeId)?' <i class="fa-solid fa-circle-check" style="color:var(--g)" title="Vendeur vérifié"></i>':""}</p>${x.description?`<p>${esc(x.description)}</p>`:""}<div class="pr">${fm(x.price)}</div><p class="meta"><i class="fa-brands fa-whatsapp"></i> ${esc(x.wa||"")}</p><div class="acts2"><button class="btn bo" data-view="${esc(x.id)}">Voir</button><button class="btn bg" data-buy="${esc(x.id)}"${x.soldOut==="1"?" disabled":""}>${x.soldOut==="1"?"Épuisé":"Commander"}</button></div></article>`;
+const pCard=x=>`<article class="card prod">${x.thumb?`<img class="pi" src="${esc(x.thumb)}" alt="${esc(x.name)}" loading="lazy">`:`<div class="pi ph"><i class="fa-solid fa-image"></i></div>`}${x.soldOut==="1"?'<span class="tag demande">Épuisé</span>':""}<h3>${esc(x.name)}</h3><p class="meta">${esc(x.storeName)}</p><div class="pr">${fm(x.price)}</div><button class="btn bg product-buy" data-view="${esc(x.id)}"${x.soldOut==="1"?" disabled":""}>${x.soldOut==="1"?"Épuisé":"Acheter"}</button></article>`;
 function draw(){
 const q=($("#productSearch")?.value||"").trim().toLocaleLowerCase("fr");
 const sort=$("#productSort")?.value||"recent";
@@ -811,7 +862,7 @@ const setDoc=(p,o)=>fr("/"+p,{method:"PATCH",body:JSON.stringify(enc(o))});
 const addDoc=async(c,o)=>{const d=await fr("/"+c,{method:"POST",body:JSON.stringify(enc(o))});return d.name.split("/").pop()};
 const delDoc=p=>fr("/"+p,{method:"DELETE"});
 const fv=v=>typeof v==="number"?{integerValue:String(v)}:{stringValue:String(v)};
-async function qry(c,w,lim,ord,sel){w=w||[];const q={from:[{collectionId:c}],limit:lim||100};if(sel)q.select={fields:sel.map(f=>({fieldPath:f}))};if(w.length){const f=w.map(x=>({fieldFilter:{field:{fieldPath:x[0]},op:"EQUAL",value:fv(x[1])}}));q.where=f.length>1?{compositeFilter:{op:"AND",filters:f}}:f[0]}if(ord)q.orderBy=[{field:{fieldPath:ord},direction:"DESCENDING"}];
+async function qry(c,w,lim,ord,sel,offset){w=w||[];const q={from:[{collectionId:c}],limit:lim||100};if(offset)q.offset=offset;if(sel)q.select={fields:sel.map(f=>({fieldPath:f}))};if(w.length){const f=w.map(x=>({fieldFilter:{field:{fieldPath:x[0]},op:"EQUAL",value:fv(x[1])}}));q.where=f.length>1?{compositeFilter:{op:"AND",filters:f}}:f[0]}if(ord)q.orderBy=[{field:{fieldPath:ord},direction:"DESCENDING"}];
 const r=await fr(":runQuery",{method:"POST",body:JSON.stringify({structuredQuery:q})});return(r||[]).filter(x=>x.document).map(x=>dec(x.document)).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))}
 const AE={EMAIL_EXISTS:"Cet e-mail a déjà un compte : connectez-vous.",INVALID_LOGIN_CREDENTIALS:"E-mail ou mot de passe incorrect.",INVALID_PASSWORD:"E-mail ou mot de passe incorrect.",EMAIL_NOT_FOUND:"E-mail ou mot de passe incorrect.",WEAK_PASSWORD:"Mot de passe trop court (6 caractères minimum).",OPERATION_NOT_ALLOWED:"La connexion par e-mail n'est pas encore activée.",TOO_MANY_ATTEMPTS_TRY_LATER:"Trop de tentatives, réessayez plus tard.",INVALID_EMAIL:"Adresse e-mail invalide."};
 async function aut(m,b){const r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:"+m+"?key="+FB.apiKey,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}),j=await r.json();if(!r.ok){const k=((j.error&&j.error.message)||"").split(" ")[0];throw new Error(AE[k]||"Erreur de connexion, réessayez.")}return j}
@@ -844,7 +895,7 @@ const ab=e.target.closest("#abt");if(ab){const o=$("#abx").hidden;$("#abx").hidd
 if(e.target.closest('a[href="#apropos"]')){$("#abx").hidden=false;$("#abt").setAttribute("aria-expanded","true")}
 const sl=e.target.closest("[data-sell]");if(sl){ME?openSp():openAu();return}
 const by=e.target.closest("[data-buy]");if(by)coOpen(MP.find(x=>x.id===by.dataset.buy))});
-async function mload(){try{MP=await qry("products",[],60,"createdAt",PLIST)}catch(e){}draw()}
+async function mload(){try{const all=[];let offset=0,page=[];do{page=await qry("products",[],100,"createdAt",PLIST,offset);all.push(...page);offset+=page.length}while(page.length===100&&offset<10000);MP=all}catch(e){toast("La boutique n'a pas pu charger tous les produits. Réessayez.")}draw()}
 /* ---- commande ---- */
 const calc=(p,c)=>{const d=Math.floor(p*c/100);return{d,t:p-d}};
 function coOpen(p){if(!p)return;if(p.soldOut==="1"){toast("Produit épuisé");return}if(!ME){openAu();toast("Connectez-vous pour commander");return}CO={p,code:"",pc:0};coR();$("#co").showModal()}
@@ -855,10 +906,21 @@ try{const id=await addDoc("orders",o),w=tel(p.wa||""),m="Bonjour, je souhaite co
 $("#coc").innerHTML=`<p><b>Commande enregistrée ✅</b></p><p>Contactez le vendeur sur WhatsApp pour confirmer et payer <b>${fm(k.t)}</b> directement.</p>${w?`<a class="btn bg" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(m)}"><i class="fa-brands fa-whatsapp"></i> Écrire au vendeur sur WhatsApp</a><p class="meta">Numéro du vendeur : ${esc(w)}</p>`:'<p class="hint">Le vendeur n\'a pas indiqué de numéro.</p>'}<p class="hint">Max Service n'intervient pas dans le paiement : payez le vendeur uniquement après avoir échangé avec lui.</p>`}catch(x){toast("Erreur : commande non enregistrée, réessayez")}}});
 /* ---- fiche produit + visiteurs ---- */
 async function bump(id){try{await fresh();await fetch(FU+":commit?key="+FB.apiKey,{method:"POST",headers:FH(),body:JSON.stringify({writes:[{transform:{document:"projects/"+FB.projectId+"/databases/(default)/documents/stats/"+id,fieldTransforms:[{fieldPath:"views",increment:{integerValue:"1"}}]}}]})})}catch(e){}}
+function productSpecs(p){
+const n=(String(p.name||"")+" "+String(p.description||"")).toLocaleLowerCase("fr");
+if(/ordinateur|ordinateur portable|laptop|notebook|pc\\b/.test(n))return ["Processeur et génération","Mémoire vive (RAM)","Capacité et type de stockage (SSD ou HDD)","Taille et résolution de l'écran","Autonomie de la batterie","Système d'exploitation et accessoires","État général et garantie"];
+if(/telephone|téléphone|smartphone|iphone|samsung|tecno|redmi|infinix/.test(n))return ["Marque et modèle exacts","Mémoire RAM et stockage interne","État de la batterie","Taille et état de l'écran","Qualité des appareils photo","Accessoires fournis et garantie"];
+if(/television|télévision|smart tv|tv\\b/.test(n))return ["Taille de l'écran","Résolution de l'image","Fonctions Smart TV et applications","Connectivité HDMI, USB et Wi-Fi","Accessoires et garantie"];
+if(/fauteuil|canape|canapé|chaise|table|lit|meuble/.test(n))return ["Dimensions et matériaux","Couleur et finition","État du produit","Conditions de livraison et de montage"];
+return ["État et caractéristiques exactes du produit","Dimensions, modèle ou référence si disponibles","Accessoires inclus","Disponibilité et conditions de livraison","Garantie ou possibilité de retour"];
+}
+function productDescription(p){
+return p.description&&p.description.trim()?p.description.trim():"Article proposé par le vendeur partenaire. Contactez-le pour obtenir les détails propres à ce modèle et confirmer sa disponibilité.";
+}
 async function pView(id){const p=MP.find(x=>x.id===id);if(!p)return;let st=null,as=null;try{st=await getDoc("stores/"+p.storeId);as=await getDoc("assistants/"+p.storeId)}catch(e){}
 try{const fp=await getDoc("products/"+id);if(fp)Object.assign(p,fp)}catch(e){}
-const w=tel(p.wa||(st&&st.wa)||"");$("#pdt").textContent=p.name;
-$("#pdc").innerHTML=`${IMGS(p).length?`<div class="strip" style="margin-top:12px">${IMGS(p).map(s=>`<img class="pi" src="${esc(s)}" alt="">`).join("")}</div>`:""}<h3 style="margin-top:12px">${esc(p.name)}</h3><p class="meta">${esc(p.storeName)}${VER.has(p.storeId)?' <i class="fa-solid fa-circle-check" style="color:var(--g)"></i> Vendeur vérifié':""}</p>${p.soldOut==="1"?'<span class="tag demande">Épuisé</span>':""}<p>${esc(p.description||"")}</p><div class="pr" style="font-size:1.3rem">${fm(p.price)}</div><p class="meta"><i class="fa-brands fa-whatsapp"></i> ${esc(w)}</p>${w?`<a class="btn bg" style="width:100%;margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent("Bonjour, je suis intéressé(e) par : "+p.name+" ("+fm(p.price)+") vu sur Max Service")}"><i class="fa-brands fa-whatsapp"></i> Contacter le vendeur</a>`:""}<button class="btn bo" style="width:100%;margin-top:8px" data-buy="${esc(p.id)}"${p.soldOut==="1"?" disabled":""}>${p.soldOut==="1"?"Épuisé":"Commander"}</button>${as&&as.active==="1"?`<button class="btn bl" style="width:100%;margin-top:8px;color:var(--t);border-color:var(--l)" data-shopbot="${esc(p.id)}"><i class="fa-solid fa-robot"></i> Poser une question à l'assistant de la boutique</button>`:""}<button class="lnk" style="display:block;margin:12px auto 0" data-rk="product" data-rid="${esc(p.id)}" data-rti="${esc(p.name)}" data-rsu="${esc(p.storeId)}">Signaler ce produit</button>${isAdm()?`<button class="btn" style="width:100%;margin-top:8px;background:#dc2626;color:#fff" data-adel="product" data-id="${esc(p.id)}">Supprimer ce produit (administrateur)</button>`:""}`;
+const w=tel(p.wa||(st&&st.wa)||"");const seller=p.storeName||(st&&(st.name||st.storeName))||"Vendeur partenaire";const photos=IMGS(p);if(p.thumb&&!photos.includes(p.thumb))photos.unshift(p.thumb);$("#pdt").textContent=p.name;
+$("#pdc").innerHTML=`${photos.length?`<div class="strip product-gallery" style="margin-top:10px">${photos.map(s=>`<img class="pi" src="${esc(s)}" alt="${esc(p.name)}">`).join("")}</div>`:""}<h3 style="margin-top:12px">${esc(p.name)}</h3><div class="product-facts"><p><span>Vendeur</span><b>${esc(seller)}${VER.has(p.storeId)?' <i class="fa-solid fa-circle-check" style="color:var(--g)"></i>':""}</b></p><p><span>Numéro du vendeur</span><b>${esc(w||"Non renseigné")}</b></p><p><span>Prix</span><b class="pr">${fm(p.price)}</b></p><p><span>Disponibilité</span><b>${p.soldOut==="1"?"Épuisé":"À confirmer auprès du vendeur"}</b></p></div><div class="product-description"><h4>Description</h4><p>${esc(productDescription(p))}</p><h4>Caractéristiques à vérifier avant achat</h4><ul>${productSpecs(p).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="hint">Les caractéristiques techniques précises (modèle, capacité, état, accessoires et garantie) doivent être confirmées auprès du vendeur. Max Service ne les invente pas.</p></div>${w?`<a class="btn bl product-contact" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent("Bonjour, je souhaite des renseignements sur : "+p.name+" affiché à "+fm(p.price)+" sur Max Service.")}"><i class="fa-brands fa-whatsapp"></i> Contacter le vendeur</a>`:""}<button class="btn bg" style="width:100%;margin-top:8px" data-buy="${esc(p.id)}"${p.soldOut==="1"?" disabled":""}>${p.soldOut==="1"?"Épuisé":"Acheter ce produit"}</button>${as&&as.active==="1"?`<button class="btn bl" style="width:100%;margin-top:8px;color:var(--t);border-color:var(--l)" data-shopbot="${esc(p.id)}"><i class="fa-solid fa-robot"></i> Poser une question à l'assistant de la boutique</button>`:""}<button class="lnk" style="display:block;margin:12px auto 0" data-rk="product" data-rid="${esc(p.id)}" data-rti="${esc(p.name)}" data-rsu="${esc(p.storeId)}">Signaler ce produit</button>${isAdm()?`<button class="btn" style="width:100%;margin-top:8px;background:#dc2626;color:#fff" data-adel="product" data-id="${esc(p.id)}">Supprimer ce produit (administrateur)</button>`:""}`;
 if(!$("#pd").open)$("#pd").showModal();
 let seen=null;try{seen=sessionStorage.getItem("ms_v"+p.storeId)}catch(e){}if(!seen&&!(ME&&ME.uid===p.storeId)){try{sessionStorage.setItem("ms_v"+p.storeId,"1")}catch(e){}bump(p.storeId)}}
 async function openAssistant(uid){let a=null;try{a=await getDoc("assistants/"+uid)}catch(e){}if(!a||a.active!=="1"){toast("Assistant indisponible");return}
