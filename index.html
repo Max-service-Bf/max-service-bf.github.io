@@ -917,9 +917,9 @@ return ["État et caractéristiques exactes du produit","Dimensions, modèle ou 
 function productDescription(p){
 if(p.description&&p.description.trim())return p.description.trim();
 const n=(String(p.name||"")).toLocaleLowerCase("fr");
-if(/ordinateur|laptop|notebook|\\bpc\\b/.test(n))return "Un ordinateur sert aux études, au travail, à la bureautique, aux recherches sur Internet et à l'utilisation de logiciels. Ses performances et son confort dépendent notamment du processeur, de la mémoire vive et du stockage réellement installés.";
+if(/ordinateur|laptop|notebook|\bpc\b/.test(n))return "Un ordinateur sert aux études, au travail, à la bureautique, aux recherches sur Internet et à l'utilisation de logiciels. Ses performances et son confort dépendent notamment du processeur, de la mémoire vive et du stockage réellement installés.";
 if(/telephone|téléphone|smartphone|iphone|samsung|tecno|redmi|infinix/.test(n))return "Un téléphone intelligent permet de communiquer, naviguer sur Internet, prendre des photos, utiliser les réseaux sociaux et les applications du quotidien. L'autonomie, la mémoire et l'état de l'écran sont des éléments importants à examiner.";
-if(/television|télévision|smart tv|\\btv\\b/.test(n))return "Un téléviseur permet de regarder les chaînes et les contenus vidéo. Selon le modèle, il peut proposer une image haute définition, des applications connectées et plusieurs ports pour relier vos appareils.";
+if(/television|télévision|smart tv|\btv\b/.test(n))return "Un téléviseur permet de regarder les chaînes et les contenus vidéo. Selon le modèle, il peut proposer une image haute définition, des applications connectées et plusieurs ports pour relier vos appareils.";
 if(/fauteuil|canape|canapé|chaise|table|lit|meuble/.test(n))return "Cet article d'ameublement est destiné à équiper et aménager votre intérieur. Vérifiez les dimensions, les matériaux, la finition et les conditions de transport avant de confirmer l'achat.";
 return "Article proposé par un vendeur partenaire de Max Service. Consultez les caractéristiques et les photos, puis contactez le vendeur pour confirmer le modèle exact, l'état, la disponibilité et les conditions de livraison.";
 }
